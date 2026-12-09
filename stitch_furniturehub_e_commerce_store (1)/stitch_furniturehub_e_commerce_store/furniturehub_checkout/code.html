@@ -1,0 +1,494 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FurnitureHub — Checkout</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'walnut-brown': '#5A3E2B',
+        'sage-green': '#8A9A7B',
+        'warm-off-white': '#FAF7F2',
+        'light-beige': '#EDE3D6',
+        'charcoal': '#2B2B2B',
+        'primary': '#5A3E2B',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#FFEDE4',
+        'on-primary-container': '#2C1607',
+        'secondary': '#3D4B31',
+        'on-secondary': '#FFFFFF',
+        'accent': '#8A9A7B',
+        'on-accent': '#121F09',
+        'accent-tint': '#E5F6D3',
+        'on-accent-tint': '#121F09',
+        'surface': '#FAF7F2',
+        'on-surface': '#2B2B2B',
+        'surface-container-low': '#F3F0EB',
+        'surface-container': '#EDE3D6',
+        'surface-container-high': '#E5E2DD',
+        'surface-elevated': '#FFFFFF',
+        'on-surface-variant': '#50453E',
+        'outline': '#82746D',
+        'outline-variant': '#D3C3BB',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'success': '#3D4B31',
+        'on-success': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        'section': '64px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-surface text-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Persistent Customer Header -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-md lg:px-xl py-md flex flex-wrap items-center justify-between gap-md">
+        <!-- Brand Logo -->
+        <a href="#top" class="inline-flex items-center gap-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-primary text-on-primary">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v5"></path>
+              <path d="M4 12h16v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-4Z"></path>
+              <path d="M6 18v2M18 18v2"></path>
+            </svg>
+          </span>
+          <span class="font-headline text-headline-sm text-primary" data-design-text-token="headline-sm">FurnitureHub</span>
+        </a>
+
+        <!-- Navigation Links -->
+        <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-md">
+          <a href="#products" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change ease-state-change pb-xs" data-design-text-token="label-lg">Products</a>
+          <span class="text-outline-variant" aria-hidden="true">|</span>
+          <a href="#cart" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change ease-state-change pb-xs" data-design-text-token="label-lg">Cart</a>
+          <span class="text-outline-variant" aria-hidden="true">|</span>
+          <a href="#checkout" aria-current="page" class="font-label text-label-lg text-primary border-b-2 border-primary pb-xs" data-design-text-token="label-lg">Checkout</a>
+          <span class="text-outline-variant" aria-hidden="true">|</span>
+          <a href="#orders" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change ease-state-change pb-xs" data-design-text-token="label-lg">My Orders</a>
+        </nav>
+
+        <!-- Search & Cart -->
+        <div class="flex items-center gap-md flex-1 sm:flex-initial justify-end">
+          <!-- COMPONENT: searchbar-standard -->
+          <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="flex items-center w-full sm:w-64 lg:w-72 bg-surface-elevated border border-outline-variant rounded-md px-md py-2 focus-within:ring-2 focus-within:ring-primary">
+            <input type="search" aria-label="Search furniture" placeholder="Search sofas, beds, tables..." class="w-full bg-transparent border-0 p-0 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:ring-0">
+            <button type="submit" aria-label="Submit search" class="text-primary hover:opacity-80 ml-sm inline-flex items-center">
+              <span class="material-symbols-outlined" aria-hidden="true">search</span>
+            </button>
+          </form>
+
+          <!-- Cart Icon with Badge (3) -->
+          <a href="#cart" aria-label="Shopping cart with 3 items" class="relative inline-flex items-center justify-center w-10 h-10 rounded-md bg-surface-container text-primary hover:bg-surface-container-high transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined" aria-hidden="true">shopping_bag</span>
+            <span class="absolute -top-1 -right-1 min-w-5 h-5 px-xs rounded-full bg-secondary text-on-secondary font-label text-label-md inline-flex items-center justify-center tabular-nums" data-design-text-token="label-md">3</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Row -->
+      <nav aria-label="Mobile navigation" class="flex lg:hidden items-center justify-center gap-md px-md pb-sm border-t border-outline-variant pt-sm">
+        <a href="#products" class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Products</a>
+        <span class="text-outline-variant" aria-hidden="true">|</span>
+        <a href="#cart" class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Cart</a>
+        <span class="text-outline-variant" aria-hidden="true">|</span>
+        <a href="#checkout" aria-current="page" class="font-label text-label-md text-primary" data-design-text-token="label-md">Checkout</a>
+        <span class="text-outline-variant" aria-hidden="true">|</span>
+        <a href="#orders" class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">My Orders</a>
+      </nav>
+    </header>
+
+    <!-- Main Checkout Content -->
+    <main id="top" class="flex-1 max-w-7xl w-full mx-auto px-md lg:px-xl py-xl">
+
+      <!-- 3-Step Progress Indicator -->
+      <nav aria-label="Checkout progress" class="mb-xl">
+        <ol class="flex flex-wrap items-center justify-center gap-md sm:gap-lg bg-surface-container rounded-md px-lg py-md shadow-sm">
+          <!-- Step 1: Cart (Completed) -->
+          <li class="flex items-center gap-sm">
+            <span class="w-7 h-7 rounded-full bg-secondary text-on-secondary inline-flex items-center justify-center font-label text-label-md">
+              <span class="material-symbols-outlined" aria-hidden="true">check</span>
+            </span>
+            <span class="font-label text-label-lg text-on-surface-variant" data-design-text-token="label-lg">Cart</span>
+          </li>
+
+          <span class="material-symbols-outlined text-on-surface-variant" aria-hidden="true">arrow_forward</span>
+
+          <!-- Step 2: Delivery & Payment (Active) -->
+          <li aria-current="step" class="flex items-center gap-sm">
+            <span class="w-7 h-7 rounded-full bg-primary text-on-primary inline-flex items-center justify-center font-label text-label-md tabular-nums" data-design-text-token="label-md">2</span>
+            <span class="font-label text-label-lg text-primary" data-design-text-token="label-lg">Delivery &amp; Payment</span>
+          </li>
+
+          <span class="material-symbols-outlined text-on-surface-variant" aria-hidden="true">arrow_forward</span>
+
+          <!-- Step 3: Confirmation (Upcoming) -->
+          <li class="flex items-center gap-sm">
+            <span class="w-7 h-7 rounded-full bg-surface-elevated border border-outline-variant text-on-surface-variant inline-flex items-center justify-center font-label text-label-md tabular-nums" data-design-text-token="label-md">3</span>
+            <span class="font-label text-label-lg text-on-surface-variant" data-design-text-token="label-lg">Confirmation</span>
+          </li>
+        </ol>
+      </nav>
+
+      <!-- Two-Column Checkout Grid -->
+      <form id="checkout-form" novalidate class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+
+        <!-- Left Column: Delivery Details & Payment Method -->
+        <div class="lg:col-span-7 flex flex-col gap-xl">
+
+          <!-- Delivery Details Card -->
+          <section aria-labelledby="delivery-heading" class="bg-surface-container rounded-md p-lg sm:p-xl shadow-sm flex flex-col gap-lg">
+            <div class="pb-sm border-b border-outline-variant">
+              <h1 id="delivery-heading" class="font-headline text-headline-md text-primary" data-design-text-token="headline-md">Delivery Details</h1>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Where should our white-glove team deliver and assemble your furniture?</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+              <!-- Full Name -->
+              <div class="sm:col-span-2 flex flex-col gap-xs">
+                <label for="full-name" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Full Name</label>
+                <input id="full-name" type="text" required value="Ananya Sharma" placeholder="Enter your full name" class="w-full rounded-md bg-surface-elevated border border-outline-variant px-md py-2.5 font-body text-body-md text-on-surface focus:ring-2 focus:ring-primary focus:border-primary">
+                <p id="err-full-name" class="hidden font-body text-body-sm text-error" data-design-text-token="body-sm">Please enter your full name.</p>
+              </div>
+
+              <!-- Phone Number -->
+              <div class="flex flex-col gap-xs">
+                <label for="phone" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Phone Number</label>
+                <input id="phone" type="tel" required value="98204 51290" placeholder="10-digit mobile number" class="w-full rounded-md bg-surface-elevated border border-outline-variant px-md py-2.5 font-body text-body-md text-on-surface tabular-nums focus:ring-2 focus:ring-primary focus:border-primary">
+                <p id="err-phone" class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Used only for delivery slot coordination.</p>
+              </div>
+
+              <!-- Email -->
+              <div class="flex flex-col gap-xs">
+                <label for="email" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Email</label>
+                <input id="email" type="email" required value="ananya.sharma@example.in" placeholder="you@domain.com" class="w-full rounded-md bg-surface-elevated border border-outline-variant px-md py-2.5 font-body text-body-md text-on-surface focus:ring-2 focus:ring-primary focus:border-primary">
+                <p id="err-email" class="hidden font-body text-body-sm text-error" data-design-text-token="body-sm">Please enter a valid email address.</p>
+              </div>
+
+              <!-- Address Line 1 -->
+              <div class="sm:col-span-2 flex flex-col gap-xs">
+                <label for="address-1" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Address Line 1</label>
+                <input id="address-1" type="text" required value="Flat 402, Rosewood Residences, 14th Main" placeholder="House / Flat No., Building Name, Street" class="w-full rounded-md bg-surface-elevated border border-outline-variant px-md py-2.5 font-body text-body-md text-on-surface focus:ring-2 focus:ring-primary focus:border-primary">
+                <p id="err-address-1" class="hidden font-body text-body-sm text-error" data-design-text-token="body-sm">Street address is required for delivery.</p>
+              </div>
+
+              <!-- Address Line 2 -->
+              <div class="sm:col-span-2 flex flex-col gap-xs">
+                <label for="address-2" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Address Line 2 (Optional)</label>
+                <input id="address-2" type="text" value="Indiranagar, Near Metro Station" placeholder="Landmark, Locality" class="w-full rounded-md bg-surface-elevated border border-outline-variant px-md py-2.5 font-body text-body-md text-on-surface focus:ring-2 focus:ring-primary focus:border-primary">
+              </div>
+
+              <!-- City -->
+              <div class="flex flex-col gap-xs">
+                <label for="city" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">City</label>
+                <input id="city" type="text" required value="Bengaluru" placeholder="City" class="w-full rounded-md bg-surface-elevated border border-outline-variant px-md py-2.5 font-body text-body-md text-on-surface focus:ring-2 focus:ring-primary focus:border-primary">
+              </div>
+
+              <!-- State -->
+              <div class="flex flex-col gap-xs">
+                <label for="state" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">State</label>
+                <select id="state" class="w-full rounded-md bg-surface-elevated border border-outline-variant px-md py-2.5 font-body text-body-md text-on-surface focus:ring-2 focus:ring-primary focus:border-primary">
+                  <option value="KA" selected>Karnataka</option>
+                  <option value="MH">Maharashtra</option>
+                  <option value="DL">Delhi NCR</option>
+                  <option value="TN">Tamil Nadu</option>
+                  <option value="TS">Telangana</option>
+                </select>
+              </div>
+
+              <!-- PIN Code -->
+              <div class="sm:col-span-2 flex flex-col gap-xs">
+                <label for="pincode" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">PIN Code</label>
+                <input id="pincode" type="text" required maxlength="6" value="560038" placeholder="6-digit PIN code" class="w-full sm:w-48 rounded-md bg-surface-elevated border border-outline-variant px-md py-2.5 font-body text-body-md text-on-surface tabular-nums focus:ring-2 focus:ring-primary focus:border-primary">
+                <p id="err-pincode" class="font-body text-body-sm text-secondary" data-design-text-token="body-sm">Serviceable for complimentary assembly in 3–5 business days.</p>
+              </div>
+            </div>
+
+            <!-- Save Address Checkbox -->
+            <label class="inline-flex items-center gap-sm cursor-pointer pt-xs">
+              <input type="checkbox" checked class="w-4 h-4 rounded-sm border-outline text-primary focus:ring-primary">
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Save this address for future orders</span>
+            </label>
+          </section>
+
+          <!-- Payment Method Card -->
+          <section aria-labelledby="payment-heading" class="bg-surface-container rounded-md p-lg sm:p-xl shadow-sm flex flex-col gap-lg">
+            <div class="pb-sm border-b border-outline-variant">
+              <h2 id="payment-heading" class="font-headline text-headline-md text-primary" data-design-text-token="headline-md">Payment Method</h2>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Choose how you would like to pay for your order.</p>
+            </div>
+
+            <div class="flex flex-col gap-sm" role="radiogroup" aria-label="Payment method">
+              <!-- Cash on Delivery -->
+              <label class="flex items-center justify-between gap-md bg-surface-elevated border border-outline-variant rounded-md p-md cursor-pointer hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+                <span class="flex items-center gap-sm">
+                  <input type="radio" name="paymentMethod" value="cod" class="payment-radio w-4 h-4 text-primary border-outline focus:ring-primary">
+                  <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Cash on Delivery</span>
+                </span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Pay via cash or UPI at doorstep</span>
+              </label>
+
+              <!-- UPI -->
+              <label class="flex items-center justify-between gap-md bg-surface-elevated border border-outline-variant rounded-md p-md cursor-pointer hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+                <span class="flex items-center gap-sm">
+                  <input type="radio" name="paymentMethod" value="upi" class="payment-radio w-4 h-4 text-primary border-outline focus:ring-primary">
+                  <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">UPI</span>
+                </span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Google Pay, PhonePe, BHIM</span>
+              </label>
+
+              <!-- Credit / Debit Card -->
+              <div class="bg-surface-elevated border border-primary rounded-md p-md flex flex-col gap-md" id="card-option-wrapper">
+                <label class="flex items-center justify-between gap-md cursor-pointer">
+                  <span class="flex items-center gap-sm">
+                    <input type="radio" name="paymentMethod" value="card" checked class="payment-radio w-4 h-4 text-primary border-outline focus:ring-primary">
+                    <span class="font-title text-title-md text-primary" data-design-text-token="title-md">Credit / Debit Card</span>
+                  </span>
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Visa, Mastercard, RuPay</span>
+                </label>
+
+                <!-- Card Details Form -->
+                <div id="card-details-form" class="pt-md border-t border-outline-variant grid grid-cols-1 sm:grid-cols-2 gap-md">
+                  <div class="sm:col-span-2 flex flex-col gap-xs">
+                    <label for="card-number" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Card Number</label>
+                    <input id="card-number" type="text" placeholder="4532 •••• •••• 8841" class="w-full rounded-md bg-surface border border-outline-variant px-md py-2.5 font-body text-body-md text-on-surface tabular-nums focus:ring-2 focus:ring-primary focus:border-primary">
+                    <p id="err-card-number" class="hidden font-body text-body-sm text-error" data-design-text-token="body-sm">Please enter a valid 16-digit card number.</p>
+                  </div>
+
+                  <div class="sm:col-span-2 flex flex-col gap-xs">
+                    <label for="card-name" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Name on Card</label>
+                    <input id="card-name" type="text" placeholder="ANANYA SHARMA" class="w-full rounded-md bg-surface border border-outline-variant px-md py-2.5 font-body text-body-md text-on-surface focus:ring-2 focus:ring-primary focus:border-primary">
+                  </div>
+
+                  <div class="flex flex-col gap-xs">
+                    <label for="card-expiry" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Expiry (MM/YY)</label>
+                    <input id="card-expiry" type="text" placeholder="09/29" class="w-full rounded-md bg-surface border border-outline-variant px-md py-2.5 font-body text-body-md text-on-surface tabular-nums focus:ring-2 focus:ring-primary focus:border-primary">
+                  </div>
+
+                  <div class="flex flex-col gap-xs">
+                    <label for="card-cvv" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">CVV</label>
+                    <input id="card-cvv" type="password" maxlength="4" placeholder="•••" class="w-full rounded-md bg-surface border border-outline-variant px-md py-2.5 font-body text-body-md text-on-surface tabular-nums focus:ring-2 focus:ring-primary focus:border-primary">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- Right Column: Sticky Order Summary -->
+        <aside aria-label="Order summary" class="lg:col-span-5 lg:sticky lg:top-24 flex flex-col gap-md">
+          <div class="bg-surface-container rounded-md p-lg sm:p-xl shadow-sm flex flex-col gap-md">
+            <h2 class="font-headline text-headline-sm text-primary pb-sm border-b border-outline-variant" data-design-text-token="headline-sm">Order Summary</h2>
+
+            <!-- Product List -->
+            <ul class="flex flex-col gap-md pb-md border-b border-outline-variant">
+              <li class="flex items-center justify-between gap-md">
+                <div class="flex items-center gap-md">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAQBLf1X5KXT592nmuzuBK55whFOC1Oqj4d2tllROM9gnJ3q2NvXrbabV1e5p_teCNVRur8XxMCrzIHyLYeIrZJ-Gi3CQz5oeDDYU1e5iVDotEeJBzti_fYQFzazUs9ZBHQk3r7tIbtj-mz4FYvNhJ4JXl7JR7_djJ-Cxm5JaATysSYTA_jeIFIUXeOyh-UaZpkf535PXCWgB4k3hSADYfF5Vsqw9GKr5b74MJwSHtEmwDcMxncSzdr5g" alt="Aarav 3-Seater Sofa" class="w-14 h-14 object-cover rounded bg-surface-elevated shrink-0">
+                  <div class="flex flex-col">
+                    <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Aarav 3-Seater Sofa</span>
+                    <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Qty: 1</span>
+                  </div>
+                </div>
+                <span class="font-title text-title-md text-on-surface tabular-nums shrink-0" data-design-text-token="title-md">₹44,900</span>
+              </li>
+
+              <li class="flex items-center justify-between gap-md">
+                <div class="flex items-center gap-md">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBSpgRTbh_t-lXDbk1e7qaTBU2JGaTI0INTbS1yDbDwlFFvEaUh5Ee5h3Qxhp8xhNkJGVPuFOCB-jIRtvR3YLYS0M9f0oMR-B8ROSrzEzKPutDOri7kpVNd9nNysVNCjj_jWpzNoO_kBDNwVR0PXWnKM0h_lwHu7vRR_Q7oV0dTc39kh24usqa4cylVuiF8hBD9C1aTpJyR6XpPBHyhctblWxfilGgQ7CdmCBnGt9njB7OKtrp9tDMt8r4Zrw" alt="Kaveri Oak Dining Table" class="w-14 h-14 object-cover rounded bg-surface-elevated shrink-0">
+                  <div class="flex flex-col">
+                    <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Kaveri Oak Dining Table</span>
+                    <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Qty: 1</span>
+                  </div>
+                </div>
+                <span class="font-title text-title-md text-on-surface tabular-nums shrink-0" data-design-text-token="title-md">₹52,000</span>
+              </li>
+
+              <li class="flex items-center justify-between gap-md">
+                <div class="flex items-center gap-md">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCj1CcCijf9b9dNbqH_iRK4hQfjpAtYqBa4T4aYcY7xhbqKE4zTPv3lCSyPRiAO9haMsfCK-OS8olCtgs2Jx30435H5HvrylsbW7r9LsTTVMmZmug6CeU0OYoUDeA3K2s7UQ4H4SqgD22kZdpswAmV4azOmkE-0EY1AYkth0tDK-8gy7sW7aYKfs7anzU44v4M8En0QkgDqBdnYyUC0Jc7RS1RKdJ-zsv-gqlWQXg0F1UCTJ3gcKsos3Yd2IX0" alt="Meera Cane Lounge Chair" class="w-14 h-14 object-cover rounded bg-surface-elevated shrink-0">
+                  <div class="flex flex-col">
+                    <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Meera Cane Lounge Chair</span>
+                    <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Qty: 1</span>
+                  </div>
+                </div>
+                <span class="font-title text-title-md text-on-surface tabular-nums shrink-0" data-design-text-token="title-md">₹19,400</span>
+              </li>
+            </ul>
+
+            <!-- Totals -->
+            <div class="flex flex-col gap-sm">
+              <div class="flex items-center justify-between gap-md">
+                <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Subtotal</span>
+                <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">₹1,16,300</span>
+              </div>
+              <div class="flex items-center justify-between gap-md">
+                <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Delivery</span>
+                <span class="font-label text-label-lg text-secondary tabular-nums" data-design-text-token="label-lg">Complimentary</span>
+              </div>
+            </div>
+
+            <div class="pt-md border-t border-outline-variant flex items-center justify-between gap-md">
+              <span class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Total</span>
+              <span class="font-headline text-headline-sm text-primary tabular-nums" data-design-text-token="headline-sm">₹1,16,300</span>
+            </div>
+
+            <!-- Place Order Button -->
+            <!-- COMPONENT: button-primary -->
+            <button id="place-order-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-sm px-lg py-3 rounded-md bg-primary text-on-primary font-label text-label-lg shadow-sm hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-opacity duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Place Order</span>
+            </button>
+
+            <!-- Security Note -->
+            <p class="flex items-center justify-center gap-xs font-body text-body-sm text-on-surface-variant pt-xs">
+              <span class="material-symbols-outlined text-secondary" aria-hidden="true">lock</span>
+              <span data-design-text-token="body-sm">Your information is secure</span>
+            </p>
+          </div>
+        </aside>
+
+      </form>
+    </main>
+
+    <!-- Persistent Footer -->
+    <footer class="bg-surface-container border-t border-outline-variant mt-section">
+      <div class="max-w-7xl mx-auto px-md lg:px-xl py-2xl grid grid-cols-1 md:grid-cols-12 gap-xl">
+        <div class="md:col-span-5 flex flex-col gap-sm">
+          <span class="font-headline text-headline-sm text-primary" data-design-text-token="headline-sm">FurnitureHub</span>
+          <p class="font-body text-body-md text-on-surface-variant max-w-prose" data-design-text-token="body-md">
+            Thoughtfully crafted solid wood furniture and natural textiles for modern Indian living and dining spaces.
+          </p>
+        </div>
+
+        <div class="md:col-span-3 flex flex-col gap-sm">
+          <h3 class="font-title text-title-md text-primary" data-design-text-token="title-md">Shop</h3>
+          <ul class="flex flex-col gap-xs">
+            <li><a href="#products" class="font-body text-body-md text-on-surface-variant hover:text-primary" data-design-text-token="body-md">Products</a></li>
+            <li><a href="#cart" class="font-body text-body-md text-on-surface-variant hover:text-primary" data-design-text-token="body-md">Cart</a></li>
+            <li><a href="#checkout" class="font-body text-body-md text-on-surface-variant hover:text-primary" data-design-text-token="body-md">Checkout</a></li>
+            <li><a href="#orders" class="font-body text-body-md text-on-surface-variant hover:text-primary" data-design-text-token="body-md">My Orders</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-4 flex flex-col gap-sm">
+          <h3 class="font-title text-title-md text-primary" data-design-text-token="title-md">Customer Care</h3>
+          <ul class="flex flex-col gap-xs">
+            <li><a href="#delivery" class="font-body text-body-md text-on-surface-variant hover:text-primary" data-design-text-token="body-md">Delivery &amp; Assembly</a></li>
+            <li><a href="#care" class="font-body text-body-md text-on-surface-variant hover:text-primary" data-design-text-token="body-md">Solid Wood Care Guide</a></li>
+            <li><a href="#returns" class="font-body text-body-md text-on-surface-variant hover:text-primary" data-design-text-token="body-md">14-Day Returns</a></li>
+            <li><a href="#contact" class="font-body text-body-md text-on-surface-variant hover:text-primary" data-design-text-token="body-md">Contact Support</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-t border-outline-variant">
+        <div class="max-w-7xl mx-auto px-md lg:px-xl py-md flex flex-col sm:flex-row items-center justify-between gap-sm">
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">© 2026 FurnitureHub. All rights reserved.</p>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Prices inclusive of GST · Pan-India Delivery</p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const radios = document.querySelectorAll('.payment-radio');
+      const cardForm = document.getElementById('card-details-form');
+      const cardWrapper = document.getElementById('card-option-wrapper');
+      const checkoutForm = document.getElementById('checkout-form');
+
+      radios.forEach(function (radio) {
+        radio.addEventListener('change', function () {
+          const isCard = radio.value === 'card' && radio.checked;
+          cardForm.classList.toggle('hidden', !isCard);
+          if (isCard) {
+            cardWrapper.classList.add('border-primary');
+            cardWrapper.classList.remove('border-outline-variant');
+          } else {
+            cardWrapper.classList.remove('border-primary');
+            cardWrapper.classList.add('border-outline-variant');
+          }
+        });
+      });
+
+      checkoutForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const fullName = document.getElementById('full-name');
+        const email = document.getElementById('email');
+        const address1 = document.getElementById('address-1');
+
+        document.getElementById('err-full-name').classList.toggle('hidden', Boolean(fullName.value.trim()));
+        document.getElementById('err-email').classList.toggle('hidden', email.value.includes('@'));
+        document.getElementById('err-address-1').classList.toggle('hidden', Boolean(address1.value.trim()));
+      });
+    })();
+  </script>
+
+
+</body></html>

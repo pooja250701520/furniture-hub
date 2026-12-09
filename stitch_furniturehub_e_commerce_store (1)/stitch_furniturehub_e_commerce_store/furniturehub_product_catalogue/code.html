@@ -1,0 +1,668 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FurnitureHub — Our Furniture Collection</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'walnut-brown': '#5A3E2B',
+        'sage-green': '#8A9A7B',
+        'warm-off-white': '#FAF7F2',
+        'light-beige': '#EDE3D6',
+        'charcoal': '#2B2B2B',
+        'primary': '#5A3E2B',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#FFEDE4',
+        'on-primary-container': '#2C1607',
+        'secondary': '#3D4B31',
+        'on-secondary': '#FFFFFF',
+        'accent': '#8A9A7B',
+        'on-accent': '#121F09',
+        'accent-tint': '#E5F6D3',
+        'on-accent-tint': '#121F09',
+        'surface': '#FAF7F2',
+        'on-surface': '#2B2B2B',
+        'surface-container-low': '#F3F0EB',
+        'surface-container': '#EDE3D6',
+        'surface-container-high': '#E5E2DD',
+        'surface-elevated': '#FFFFFF',
+        'on-surface-variant': '#50453E',
+        'outline': '#82746D',
+        'outline-variant': '#D3C3BB',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'success': '#3D4B31',
+        'on-success': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        'section': '64px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-surface text-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Persistent Customer Header -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-md lg:px-xl py-md flex flex-wrap items-center justify-between gap-md">
+        <!-- Brand Logo -->
+        <a href="#top" class="inline-flex items-center gap-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-primary text-on-primary">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v5"></path>
+              <path d="M4 12h16v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-4Z"></path>
+              <path d="M6 18v2M18 18v2"></path>
+            </svg>
+          </span>
+          <span class="font-headline text-headline-sm text-primary" data-design-text-token="headline-sm">FurnitureHub</span>
+        </a>
+
+        <!-- Navigation Links -->
+        <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-md">
+          <a href="#catalogue" aria-current="page" class="font-label text-label-lg text-primary border-b-2 border-primary pb-xs" data-design-text-token="label-lg">Products</a>
+          <span class="text-outline-variant" aria-hidden="true">|</span>
+          <a href="#cart" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change ease-state-change pb-xs" data-design-text-token="label-lg">Cart</a>
+          <span class="text-outline-variant" aria-hidden="true">|</span>
+          <a href="#checkout" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change ease-state-change pb-xs" data-design-text-token="label-lg">Checkout</a>
+          <span class="text-outline-variant" aria-hidden="true">|</span>
+          <a href="#orders" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change ease-state-change pb-xs" data-design-text-token="label-lg">My Orders</a>
+        </nav>
+
+        <!-- Search & Cart -->
+        <div class="flex items-center gap-md flex-1 sm:flex-initial justify-end">
+          <!-- COMPONENT: searchbar-standard -->
+          <form id="catalog-search-form" data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="flex items-center w-full sm:w-64 lg:w-72 bg-surface-elevated border border-outline-variant rounded-md px-md py-2 focus-within:ring-2 focus-within:ring-primary">
+            <input id="catalog-search-input" type="search" aria-label="Search furniture" placeholder="Search sofas, beds, tables..." class="w-full bg-transparent border-0 p-0 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:ring-0">
+            <button type="submit" aria-label="Submit search" class="text-primary hover:opacity-80 ml-sm inline-flex items-center">
+              <span class="material-symbols-outlined" aria-hidden="true">search</span>
+            </button>
+          </form>
+
+          <!-- Cart Icon with Badge -->
+          <a href="#cart" aria-label="Shopping cart with 2 items" id="header-cart-link" class="relative inline-flex items-center justify-center w-10 h-10 rounded-md bg-surface-container text-primary hover:bg-surface-container-high transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined" aria-hidden="true">shopping_bag</span>
+            <span id="cart-badge-count" class="absolute -top-1 -right-1 min-w-5 h-5 px-xs rounded-full bg-secondary text-on-secondary font-label text-label-md inline-flex items-center justify-center tabular-nums" data-design-text-token="label-md">2</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Row -->
+      <nav aria-label="Mobile navigation" class="flex lg:hidden items-center justify-center gap-md px-md pb-sm border-t border-outline-variant pt-sm">
+        <a href="#catalogue" aria-current="page" class="font-label text-label-md text-primary" data-design-text-token="label-md">Products</a>
+        <span class="text-outline-variant" aria-hidden="true">|</span>
+        <a href="#cart" class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Cart</a>
+        <span class="text-outline-variant" aria-hidden="true">|</span>
+        <a href="#checkout" class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Checkout</a>
+        <span class="text-outline-variant" aria-hidden="true">|</span>
+        <a href="#orders" class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">My Orders</a>
+      </nav>
+    </header>
+
+    <!-- Main Catalogue Content -->
+    <main id="top" class="flex-1 max-w-7xl w-full mx-auto px-md lg:px-xl py-xl">
+
+      <!-- Page Title -->
+      <div class="pb-lg border-b border-outline-variant mb-xl flex flex-col gap-xs">
+        <h1 class="font-display text-display-lg-mobile md:text-display-lg text-primary" data-design-text-token="display-lg">Our Furniture Collection</h1>
+        <p class="font-body text-body-lg text-on-surface-variant max-w-prose" data-design-text-token="body-lg">
+          Timeless solid wood, woven cane, and natural linen pieces crafted for every room.
+        </p>
+      </div>
+
+      <!-- Two-Column Layout: Left Filter Sidebar + Right Product Grid -->
+      <div id="catalogue" class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+
+        <!-- Left Filter Sidebar -->
+        <aside aria-label="Product filters" class="lg:col-span-3 bg-surface-container rounded-md p-lg shadow-sm flex flex-col gap-lg">
+          <div class="flex items-center justify-between pb-sm border-b border-outline-variant">
+            <h2 class="font-headline text-headline-sm text-primary" data-design-text-token="headline-sm">Filters</h2>
+            <button id="reset-filters-btn" type="button" class="font-label text-label-md text-secondary hover:text-primary underline transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">Reset all</button>
+          </div>
+
+          <!-- Category Checkboxes -->
+          <fieldset class="flex flex-col gap-sm">
+            <legend class="font-title text-title-md text-on-surface mb-xs" data-design-text-token="title-md">Category</legend>
+
+            <label class="flex items-center justify-between gap-sm cursor-pointer py-xs">
+              <span class="flex items-center gap-sm">
+                <input type="checkbox" value="Sofas" checked class="category-checkbox w-4 h-4 rounded-sm border-outline text-primary focus:ring-primary">
+                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Sofas</span>
+              </span>
+              <span class="font-label text-label-md text-on-surface-variant tabular-nums" data-design-text-token="label-md">2</span>
+            </label>
+
+            <label class="flex items-center justify-between gap-sm cursor-pointer py-xs">
+              <span class="flex items-center gap-sm">
+                <input type="checkbox" value="Beds" checked class="category-checkbox w-4 h-4 rounded-sm border-outline text-primary focus:ring-primary">
+                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Beds</span>
+              </span>
+              <span class="font-label text-label-md text-on-surface-variant tabular-nums" data-design-text-token="label-md">2</span>
+            </label>
+
+            <label class="flex items-center justify-between gap-sm cursor-pointer py-xs">
+              <span class="flex items-center gap-sm">
+                <input type="checkbox" value="Chairs" checked class="category-checkbox w-4 h-4 rounded-sm border-outline text-primary focus:ring-primary">
+                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Chairs</span>
+              </span>
+              <span class="font-label text-label-md text-on-surface-variant tabular-nums" data-design-text-token="label-md">2</span>
+            </label>
+
+            <label class="flex items-center justify-between gap-sm cursor-pointer py-xs">
+              <span class="flex items-center gap-sm">
+                <input type="checkbox" value="Tables" checked class="category-checkbox w-4 h-4 rounded-sm border-outline text-primary focus:ring-primary">
+                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Tables</span>
+              </span>
+              <span class="font-label text-label-md text-on-surface-variant tabular-nums" data-design-text-token="label-md">2</span>
+            </label>
+
+            <label class="flex items-center justify-between gap-sm cursor-pointer py-xs">
+              <span class="flex items-center gap-sm">
+                <input type="checkbox" value="Wardrobes" checked class="category-checkbox w-4 h-4 rounded-sm border-outline text-primary focus:ring-primary">
+                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Wardrobes</span>
+              </span>
+              <span class="font-label text-label-md text-on-surface-variant tabular-nums" data-design-text-token="label-md">1</span>
+            </label>
+          </fieldset>
+
+          <!-- Price Range Slider -->
+          <div class="pt-md border-t border-outline-variant flex flex-col gap-sm">
+            <div class="flex items-center justify-between gap-sm">
+              <label for="price-range-slider" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Price Range</label>
+              <span id="price-range-value" class="font-label text-label-md text-primary tabular-nums" data-design-text-token="label-md">Up to ₹75,000</span>
+            </div>
+            <input id="price-range-slider" type="range" min="15000" max="75000" step="1000" value="75000" aria-label="Maximum price in Indian Rupees" class="w-full accent-primary cursor-pointer">
+            <div class="flex items-center justify-between font-body text-body-sm text-on-surface-variant tabular-nums">
+              <span data-design-text-token="body-sm">₹15,000</span>
+              <span data-design-text-token="body-sm">₹75,000</span>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Right Main Grid Area -->
+        <section aria-label="Product catalogue grid" class="lg:col-span-9 flex flex-col gap-lg">
+
+          <!-- Top Bar: Result Count & Sort Dropdown -->
+          <div class="flex flex-wrap items-center justify-between gap-md pb-md border-b border-outline-variant">
+            <p id="results-count" class="font-body text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">Showing 9 products</p>
+
+            <div class="flex items-center gap-sm shrink-0">
+              <label for="sort-select" class="font-label text-label-md text-on-surface-variant shrink-0" data-design-text-token="label-md">Sort by</label>
+              <select id="sort-select" class="bg-surface-elevated border border-outline-variant rounded-md px-md py-xs font-body text-body-md text-on-surface focus:ring-2 focus:ring-primary focus:border-primary">
+                <option value="newest">Newest</option>
+                <option value="price-asc">Price low to high</option>
+                <option value="price-desc">Price high to low</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- 3-Column Product Grid (9 Products) -->
+          <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-lg items-stretch">
+
+            <!-- Product 1: 3-Seater Fabric Sofa -->
+            <!-- COMPONENT: card-action -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="Sofas" data-name="Aarav 3-Seater Fabric Sofa" data-price="44900" data-newest="9" class="product-card h-full bg-surface-container rounded-md shadow-sm overflow-hidden flex flex-col justify-between">
+              <div class="p-md pb-0">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAQBLf1X5KXT592nmuzuBK55whFOC1Oqj4d2tllROM9gnJ3q2NvXrbabV1e5p_teCNVRur8XxMCrzIHyLYeIrZJ-Gi3CQz5oeDDYU1e5iVDotEeJBzti_fYQFzazUs9ZBHQk3r7tIbtj-mz4FYvNhJ4JXl7JR7_djJ-Cxm5JaATysSYTA_jeIFIUXeOyh-UaZpkf535PXCWgB4k3hSADYfF5Vsqw9GKr5b74MJwSHtEmwDcMxncSzdr5g" alt="Aarav 3-Seater Fabric Sofa in oatmeal linen and solid Sheesham wood" class="w-full h-56 object-cover rounded bg-surface-elevated">
+              </div>
+              <div class="p-lg flex-1 flex flex-col justify-between gap-md">
+                <header class="flex flex-col gap-xs">
+                  <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Aarav 3-Seater Sofa</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Oatmeal Fabric &amp; Solid Sheesham</p>
+                  <span class="font-title text-title-lg text-primary tabular-nums pt-xs" data-design-text-token="title-lg">₹44,900</span>
+                </header>
+                <footer class="pt-sm border-t border-outline-variant flex items-center justify-between gap-sm">
+                  <div class="inline-flex items-center bg-surface-elevated border border-outline-variant rounded-md" aria-label="Quantity selector">
+                    <button type="button" aria-label="Decrease quantity" class="qty-dec w-8 h-10 inline-flex items-center justify-center text-on-surface hover:bg-surface-container-low rounded-l-md">-</button>
+                    <span class="qty-val w-7 text-center font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">1</span>
+                    <button type="button" aria-label="Increase quantity" class="qty-inc w-8 h-10 inline-flex items-center justify-center text-on-surface hover:bg-surface-container-low rounded-r-md">+</button>
+                  </div>
+                  <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="add-to-cart-btn flex-1 inline-flex items-center justify-center px-md py-3 rounded-md bg-primary text-on-primary font-label text-label-lg shadow-sm hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-opacity duration-state-change ease-state-change">
+                    <span data-design-text-token="label-lg">Add to Cart</span>
+                  </button>
+                </footer>
+              </div>
+            </article>
+
+            <!-- Product 2: King-Size Wooden Bed -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="Beds" data-name="Ashoka King-Size Wooden Bed" data-price="58500" data-newest="8" class="product-card h-full bg-surface-container rounded-md shadow-sm overflow-hidden flex flex-col justify-between">
+              <div class="p-md pb-0">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrByKxnJtqXt0YEhXd6osFOtkDZbJ-grzNR3eh0G9wuawlWzgnSD23tgaw9nR3R4NyPLeQBoaXqMlb5yvCcLcd9kpClJP4hiXbmEQuVVBox1ndEwaTbdtY7jlyCcrATT4bjKcUGZd5Ob_ow-UrieahXgV6CXNwHFWs7Psa4ho1IHLy8trQ0n_4f2z3AuoPwcN8-JBk6jCkPC_kMVW9mH9BrGxscDoiGdlgGJmkMexVRvYk1HJ360I1NuyA" alt="Ashoka King-Size Wooden Bed in solid walnut with woven cane headboard" class="w-full h-56 object-cover rounded bg-surface-elevated">
+              </div>
+              <div class="p-lg flex-1 flex flex-col justify-between gap-md">
+                <header class="flex flex-col gap-xs">
+                  <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Ashoka King-Size Bed</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Solid Walnut &amp; Woven Cane</p>
+                  <span class="font-title text-title-lg text-primary tabular-nums pt-xs" data-design-text-token="title-lg">₹58,500</span>
+                </header>
+                <footer class="pt-sm border-t border-outline-variant flex items-center justify-between gap-sm">
+                  <div class="inline-flex items-center bg-surface-elevated border border-outline-variant rounded-md" aria-label="Quantity selector">
+                    <button type="button" aria-label="Decrease quantity" class="qty-dec w-8 h-10 inline-flex items-center justify-center text-on-surface hover:bg-surface-container-low rounded-l-md">-</button>
+                    <span class="qty-val w-7 text-center font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">1</span>
+                    <button type="button" aria-label="Increase quantity" class="qty-inc w-8 h-10 inline-flex items-center justify-center text-on-surface hover:bg-surface-container-low rounded-r-md">+</button>
+                  </div>
+                  <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="add-to-cart-btn flex-1 inline-flex items-center justify-center px-md py-3 rounded-md bg-primary text-on-primary font-label text-label-lg shadow-sm hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-opacity duration-state-change ease-state-change">
+                    <span data-design-text-token="label-lg">Add to Cart</span>
+                  </button>
+                </footer>
+              </div>
+            </article>
+
+            <!-- Product 3: Ergonomic Office Chair -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="Chairs" data-name="Kiran Ergonomic Office Chair" data-price="18900" data-newest="7" class="product-card h-full bg-surface-container rounded-md shadow-sm overflow-hidden flex flex-col justify-between">
+              <div class="p-md pb-0">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDW236RKpygz1BxTKyz9xXb1z3eNv_SYzLqc0WDo19UGMIboS2Y04iiWZQ4_kSAu8XzmvroUpHEB2-2VIeYM0GxCSchXXa1FTLiSRY_rbPnnZXNACktHQHUTmwo3vYaDZQiBUN11pBsBJ8n-8b8fS_W0MHNW3aZopEQs9x3Ik-AVoANUpQIrhdwzpDvAeeJoj-A-ocpHcr75XaghJRD_c_WfLUNhEM2k2K0Pk9Mrpb7XmO6UGheVyUazBRWfZg6GFg" alt="Kiran Ergonomic Office Chair with breathable oatmeal mesh and walnut armrests" class="w-full h-56 object-cover rounded bg-surface-elevated">
+              </div>
+              <div class="p-lg flex-1 flex flex-col justify-between gap-md">
+                <header class="flex flex-col gap-xs">
+                  <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Kiran Ergonomic Chair</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Oatmeal Mesh &amp; Walnut Arms</p>
+                  <span class="font-title text-title-lg text-primary tabular-nums pt-xs" data-design-text-token="title-lg">₹18,900</span>
+                </header>
+                <footer class="pt-sm border-t border-outline-variant flex items-center justify-between gap-sm">
+                  <div class="inline-flex items-center bg-surface-elevated border border-outline-variant rounded-md" aria-label="Quantity selector">
+                    <button type="button" aria-label="Decrease quantity" class="qty-dec w-8 h-10 inline-flex items-center justify-center text-on-surface hover:bg-surface-container-low rounded-l-md">-</button>
+                    <span class="qty-val w-7 text-center font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">1</span>
+                    <button type="button" aria-label="Increase quantity" class="qty-inc w-8 h-10 inline-flex items-center justify-center text-on-surface hover:bg-surface-container-low rounded-r-md">+</button>
+                  </div>
+                  <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="add-to-cart-btn flex-1 inline-flex items-center justify-center px-md py-3 rounded-md bg-primary text-on-primary font-label text-label-lg shadow-sm hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-opacity duration-state-change ease-state-change">
+                    <span data-design-text-token="label-lg">Add to Cart</span>
+                  </button>
+                </footer>
+              </div>
+            </article>
+
+            <!-- Product 4: Oak Dining Table -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="Tables" data-name="Kaveri Oak Dining Table" data-price="52000" data-newest="6" class="product-card h-full bg-surface-container rounded-md shadow-sm overflow-hidden flex flex-col justify-between">
+              <div class="p-md pb-0">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBUpFjLolE6ZwEjv3OJ1AY7o0GD5cL7qPKpC96m1AVFafik5QQ6805u0MuyKj9lU9-Om0li_lEWrYpamZWpdsLQ-3lDCYFxhMic29HKGIabi032IvheaKNku7GvfZ6Bdx_uZGut_uKBGZw4HolCoG73lkIRsRRFwD3A3-PZmjUjS0ca0FNAdW7F0Ho_zuJ8tj6Bf5ietgwCffuspm4YRZ8rogz_wnwVUPJ5gd2sJN51BsGnlrmJ1fiF-zDiqQ" alt="Kaveri Oak Dining Table in natural white oak with tapered legs" class="w-full h-56 object-cover rounded bg-surface-elevated">
+              </div>
+              <div class="p-lg flex-1 flex flex-col justify-between gap-md">
+                <header class="flex flex-col gap-xs">
+                  <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Kaveri Oak Dining Table</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Natural White Oak &amp; Matte Finish</p>
+                  <span class="font-title text-title-lg text-primary tabular-nums pt-xs" data-design-text-token="title-lg">₹52,000</span>
+                </header>
+                <footer class="pt-sm border-t border-outline-variant flex items-center justify-between gap-sm">
+                  <div class="inline-flex items-center bg-surface-elevated border border-outline-variant rounded-md" aria-label="Quantity selector">
+                    <button type="button" aria-label="Decrease quantity" class="qty-dec w-8 h-10 inline-flex items-center justify-center text-on-surface hover:bg-surface-container-low rounded-l-md">-</button>
+                    <span class="qty-val w-7 text-center font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">1</span>
+                    <button type="button" aria-label="Increase quantity" class="qty-inc w-8 h-10 inline-flex items-center justify-center text-on-surface hover:bg-surface-container-low rounded-r-md">+</button>
+                  </div>
+                  <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="add-to-cart-btn flex-1 inline-flex items-center justify-center px-md py-3 rounded-md bg-primary text-on-primary font-label text-label-lg shadow-sm hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-opacity duration-state-change ease-state-change">
+                    <span data-design-text-token="label-lg">Add to Cart</span>
+                  </button>
+                </footer>
+              </div>
+            </article>
+
+            <!-- Product 5: 3-Door Wardrobe -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="Wardrobes" data-name="Mira 3-Door Wardrobe" data-price="64900" data-newest="5" class="product-card h-full bg-surface-container rounded-md shadow-sm overflow-hidden flex flex-col justify-between">
+              <div class="p-md pb-0">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDyEX1WyMfsEXuysITfm8apgWpXySofHeJJui3JIdsQM8p-LMpU8p8AwcmV9c89Ei6puBCrZqmtGBT9EcS_SVbbWYiP7fnMAn-yXzJPzup_GF8dvzfgXbiAzuAi8kWAWcpRXN74i0dSRbsdc5lnt1w6v_hFLps-QLKLVxvLZmYJC7hzOkE7NiW26U9GtTPKjE9ha8EB3TqZKPRqFEBFIOpkUmdZuGfZDu3AMf_jmZH-rgTsjJuHdyN83jbaZw" alt="Mira 3-Door Wardrobe in solid walnut wood with matte brass handles" class="w-full h-56 object-cover rounded bg-surface-elevated">
+              </div>
+              <div class="p-lg flex-1 flex flex-col justify-between gap-md">
+                <header class="flex flex-col gap-xs">
+                  <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Mira 3-Door Wardrobe</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Solid Walnut &amp; Matte Brass</p>
+                  <span class="font-title text-title-lg text-primary tabular-nums pt-xs" data-design-text-token="title-lg">₹64,900</span>
+                </header>
+                <footer class="pt-sm border-t border-outline-variant flex items-center justify-between gap-sm">
+                  <div class="inline-flex items-center bg-surface-elevated border border-outline-variant rounded-md" aria-label="Quantity selector">
+                    <button type="button" aria-label="Decrease quantity" class="qty-dec w-8 h-10 inline-flex items-center justify-center text-on-surface hover:bg-surface-container-low rounded-l-md">-</button>
+                    <span class="qty-val w-7 text-center font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">1</span>
+                    <button type="button" aria-label="Increase quantity" class="qty-inc w-8 h-10 inline-flex items-center justify-center text-on-surface hover:bg-surface-container-low rounded-r-md">+</button>
+                  </div>
+                  <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="add-to-cart-btn flex-1 inline-flex items-center justify-center px-md py-3 rounded-md bg-primary text-on-primary font-label text-label-lg shadow-sm hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-opacity duration-state-change ease-state-change">
+                    <span data-design-text-token="label-lg">Add to Cart</span>
+                  </button>
+                </footer>
+              </div>
+            </article>
+
+            <!-- Product 6: Cane Lounge Chair -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="Chairs" data-name="Meera Cane Lounge Chair" data-price="19400" data-newest="4" class="product-card h-full bg-surface-container rounded-md shadow-sm overflow-hidden flex flex-col justify-between">
+              <div class="p-md pb-0">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCj1CcCijf9b9dNbqH_iRK4hQfjpAtYqBa4T4aYcY7xhbqKE4zTPv3lCSyPRiAO9haMsfCK-OS8olCtgs2Jx30435H5HvrylsbW7r9LsTTVMmZmug6CeU0OYoUDeA3K2s7UQ4H4SqgD22kZdpswAmV4azOmkE-0EY1AYkth0tDK-8gy7sW7aYKfs7anzU44v4M8En0QkgDqBdnYyUC0Jc7RS1RKdJ-zsv-gqlWQXg0F1UCTJ3gcKsos3Yd2IX0" alt="Meera Cane Lounge Chair with walnut frame and sage green linen cushion" class="w-full h-56 object-cover rounded bg-surface-elevated">
+              </div>
+              <div class="p-lg flex-1 flex flex-col justify-between gap-md">
+                <header class="flex flex-col gap-xs">
+                  <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Meera Cane Lounge Chair</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Woven Rattan &amp; Sage Linen</p>
+                  <span class="font-title text-title-lg text-primary tabular-nums pt-xs" data-design-text-token="title-lg">₹19,400</span>
+                </header>
+                <footer class="pt-sm border-t border-outline-variant flex items-center justify-between gap-sm">
+                  <div class="inline-flex items-center bg-surface-elevated border border-outline-variant rounded-md" aria-label="Quantity selector">
+                    <button type="button" aria-label="Decrease quantity" class="qty-dec w-8 h-10 inline-flex items-center justify-center text-on-surface hover:bg-surface-container-low rounded-l-md">-</button>
+                    <span class="qty-val w-7 text-center font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">1</span>
+                    <button type="button" aria-label="Increase quantity" class="qty-inc w-8 h-10 inline-flex items-center justify-center text-on-surface hover:bg-surface-container-low rounded-r-md">+</button>
+                  </div>
+                  <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="add-to-cart-btn flex-1 inline-flex items-center justify-center px-md py-3 rounded-md bg-primary text-on-primary font-label text-label-lg shadow-sm hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-opacity duration-state-change ease-state-change">
+                    <span data-design-text-token="label-lg">Add to Cart</span>
+                  </button>
+                </footer>
+              </div>
+            </article>
+
+            <!-- Product 7: Teak Coffee Table -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="Tables" data-name="Devon Teak Coffee Table" data-price="16800" data-newest="3" class="product-card h-full bg-surface-container rounded-md shadow-sm overflow-hidden flex flex-col justify-between">
+              <div class="p-md pb-0">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBS6nisA-JG6zeZgnBLBDgtwzAfKePVH1H_vLimWTPZXfM9F1cL_xkzanaiw_fDm3AmrINuLYZCFSBP_x_gVyOSdppn7ZMNoH6BeNCdMWZueO9jHcUHWWPlX4nXNkgCPLiYPlxAM7xOmTQvU9s5W3-aVYdO50dv2cqknSZy1FaAoSHUUogOuHd9Ui43rhchDzuU1rOSyVYJ2pWaZQRjAAUUQerPJZpn-W4HrNdKTf0oYpLVBToLSAbeBxtEGzfwRdes" alt="Devon Teak Coffee Table with rounded corners and lower slatted shelf" class="w-full h-56 object-cover rounded bg-surface-elevated">
+              </div>
+              <div class="p-lg flex-1 flex flex-col justify-between gap-md">
+                <header class="flex flex-col gap-xs">
+                  <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Devon Teak Coffee Table</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Burma Teak &amp; Slatted Shelf</p>
+                  <span class="font-title text-title-lg text-primary tabular-nums pt-xs" data-design-text-token="title-lg">₹16,800</span>
+                </header>
+                <footer class="pt-sm border-t border-outline-variant flex items-center justify-between gap-sm">
+                  <div class="inline-flex items-center bg-surface-elevated border border-outline-variant rounded-md" aria-label="Quantity selector">
+                    <button type="button" aria-label="Decrease quantity" class="qty-dec w-8 h-10 inline-flex items-center justify-center text-on-surface hover:bg-surface-container-low rounded-l-md">-</button>
+                    <span class="qty-val w-7 text-center font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">1</span>
+                    <button type="button" aria-label="Increase quantity" class="qty-inc w-8 h-10 inline-flex items-center justify-center text-on-surface hover:bg-surface-container-low rounded-r-md">+</button>
+                  </div>
+                  <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="add-to-cart-btn flex-1 inline-flex items-center justify-center px-md py-3 rounded-md bg-primary text-on-primary font-label text-label-lg shadow-sm hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-opacity duration-state-change ease-state-change">
+                    <span data-design-text-token="label-lg">Add to Cart</span>
+                  </button>
+                </footer>
+              </div>
+            </article>
+
+            <!-- Product 8: 2-Seater Bouclé Sofa -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="Sofas" data-name="Rhea 2-Seater Bouclé Sofa" data-price="34500" data-newest="2" class="product-card h-full bg-surface-container rounded-md shadow-sm overflow-hidden flex flex-col justify-between">
+              <div class="p-md pb-0">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBoVEnMlQRoD_qo5sJ1BBILn2iPW4e01A22hu81INa5uC5NZ2Afi0xiXdG_Ph-6LrqHW9iifxIUExz-E8j0y4njpQa6-pkWgHCLwMnfR7xxaXTHNkMu5gvNRiXunLZEoXlFYVNYLMFrLXQqZQ04zGm49UbTYw7JNeMcgCKuWLcpTIFQz2w8Ndwc7DUSpVWhyL29EZYIW_kC0JZUFq3ne6LSSgtJfxC2SQZJoCmPWfKFFpCgimgcPvKGypw-_Q" alt="Rhea 2-Seater Bouclé Sofa in warm cream fabric with teak legs" class="w-full h-56 object-cover rounded bg-surface-elevated">
+              </div>
+              <div class="p-lg flex-1 flex flex-col justify-between gap-md">
+                <header class="flex flex-col gap-xs">
+                  <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Rhea 2-Seater Sofa</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Cream Bouclé &amp; Solid Teak</p>
+                  <span class="font-title text-title-lg text-primary tabular-nums pt-xs" data-design-text-token="title-lg">₹34,500</span>
+                </header>
+                <footer class="pt-sm border-t border-outline-variant flex items-center justify-between gap-sm">
+                  <div class="inline-flex items-center bg-surface-elevated border border-outline-variant rounded-md" aria-label="Quantity selector">
+                    <button type="button" aria-label="Decrease quantity" class="qty-dec w-8 h-10 inline-flex items-center justify-center text-on-surface hover:bg-surface-container-low rounded-l-md">-</button>
+                    <span class="qty-val w-7 text-center font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">1</span>
+                    <button type="button" aria-label="Increase quantity" class="qty-inc w-8 h-10 inline-flex items-center justify-center text-on-surface hover:bg-surface-container-low rounded-r-md">+</button>
+                  </div>
+                  <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="add-to-cart-btn flex-1 inline-flex items-center justify-center px-md py-3 rounded-md bg-primary text-on-primary font-label text-label-lg shadow-sm hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-opacity duration-state-change ease-state-change">
+                    <span data-design-text-token="label-lg">Add to Cart</span>
+                  </button>
+                </footer>
+              </div>
+            </article>
+
+            <!-- Product 9: Queen Platform Bed -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="Beds" data-name="Zoya Queen Platform Bed" data-price="46200" data-newest="1" class="product-card h-full bg-surface-container rounded-md shadow-sm overflow-hidden flex flex-col justify-between">
+              <div class="p-md pb-0">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDsjK8LWmcsIHOyUh6DE76qd7vCKUAiGof3QwGURC2pzqulnzbY6DzGYa-zY4Ags7fM2_zHZRpvPMHihiUwlHn9nfG8-_IhGg3Y2V-mCGeV_-neXV3MdbYPXx1DxvqoqWEegZHlX-Y2pIvIdK32m4BAA35mttaUVKaAxMICD80iLNFmmrtSUGrF-DyJyupH9jjJdZXbWGhiNXqlpmLLkS3lRmn2V6MMSxEPmRhRXjmyTd1xwflU7v32UC9nWbMd9Ms" alt="Zoya Queen Platform Bed in natural oak with beige upholstered headboard" class="w-full h-56 object-cover rounded bg-surface-elevated">
+              </div>
+              <div class="p-lg flex-1 flex flex-col justify-between gap-md">
+                <header class="flex flex-col gap-xs">
+                  <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Zoya Queen Platform Bed</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Natural Oak &amp; Beige Linen</p>
+                  <span class="font-title text-title-lg text-primary tabular-nums pt-xs" data-design-text-token="title-lg">₹46,200</span>
+                </header>
+                <footer class="pt-sm border-t border-outline-variant flex items-center justify-between gap-sm">
+                  <div class="inline-flex items-center bg-surface-elevated border border-outline-variant rounded-md" aria-label="Quantity selector">
+                    <button type="button" aria-label="Decrease quantity" class="qty-dec w-8 h-10 inline-flex items-center justify-center text-on-surface hover:bg-surface-container-low rounded-l-md">-</button>
+                    <span class="qty-val w-7 text-center font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">1</span>
+                    <button type="button" aria-label="Increase quantity" class="qty-inc w-8 h-10 inline-flex items-center justify-center text-on-surface hover:bg-surface-container-low rounded-r-md">+</button>
+                  </div>
+                  <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="add-to-cart-btn flex-1 inline-flex items-center justify-center px-md py-3 rounded-md bg-primary text-on-primary font-label text-label-lg shadow-sm hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-opacity duration-state-change ease-state-change">
+                    <span data-design-text-token="label-lg">Add to Cart</span>
+                  </button>
+                </footer>
+              </div>
+            </article>
+
+          </div>
+
+          <!-- Pagination -->
+          <nav aria-label="Pagination" class="pt-lg mt-md border-t border-outline-variant flex flex-wrap items-center justify-between gap-md">
+            <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Page 1 of 3</span>
+            <div class="flex items-center gap-xs">
+              <button type="button" aria-disabled="true" class="px-md py-2 rounded-md bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-md cursor-not-allowed">
+                <span data-design-text-token="label-md">Previous</span>
+              </button>
+              <button type="button" aria-current="page" class="w-9 h-9 rounded-md bg-primary text-on-primary font-label text-label-md inline-flex items-center justify-center tabular-nums">
+                <span data-design-text-token="label-md">1</span>
+              </button>
+              <button type="button" class="w-9 h-9 rounded-md bg-surface-elevated border border-outline-variant text-on-surface hover:bg-surface-container font-label text-label-md inline-flex items-center justify-center tabular-nums transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md">2</span>
+              </button>
+              <button type="button" class="w-9 h-9 rounded-md bg-surface-elevated border border-outline-variant text-on-surface hover:bg-surface-container font-label text-label-md inline-flex items-center justify-center tabular-nums transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md">3</span>
+              </button>
+              <button type="button" class="px-md py-2 rounded-md bg-surface-elevated border border-outline-variant text-on-surface hover:bg-surface-container font-label text-label-md transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md">Next</span>
+              </button>
+            </div>
+          </nav>
+
+        </section>
+      </div>
+    </main>
+
+    <!-- Persistent Footer -->
+    <footer class="bg-surface-container border-t border-outline-variant mt-section">
+      <div class="max-w-7xl mx-auto px-md lg:px-xl py-2xl grid grid-cols-1 md:grid-cols-12 gap-xl">
+        <div class="md:col-span-5 flex flex-col gap-sm">
+          <span class="font-headline text-headline-sm text-primary" data-design-text-token="headline-sm">FurnitureHub</span>
+          <p class="font-body text-body-md text-on-surface-variant max-w-prose" data-design-text-token="body-md">
+            Thoughtfully crafted solid wood furniture and natural textiles for modern Indian living and dining spaces.
+          </p>
+        </div>
+
+        <div class="md:col-span-3 flex flex-col gap-sm">
+          <h3 class="font-title text-title-md text-primary" data-design-text-token="title-md">Shop</h3>
+          <ul class="flex flex-col gap-xs">
+            <li><a href="#catalogue" class="font-body text-body-md text-on-surface-variant hover:text-primary" data-design-text-token="body-md">Products</a></li>
+            <li><a href="#cart" class="font-body text-body-md text-on-surface-variant hover:text-primary" data-design-text-token="body-md">Cart</a></li>
+            <li><a href="#checkout" class="font-body text-body-md text-on-surface-variant hover:text-primary" data-design-text-token="body-md">Checkout</a></li>
+            <li><a href="#orders" class="font-body text-body-md text-on-surface-variant hover:text-primary" data-design-text-token="body-md">My Orders</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-4 flex flex-col gap-sm">
+          <h3 class="font-title text-title-md text-primary" data-design-text-token="title-md">Customer Care</h3>
+          <ul class="flex flex-col gap-xs">
+            <li><a href="#delivery" class="font-body text-body-md text-on-surface-variant hover:text-primary" data-design-text-token="body-md">Delivery &amp; Assembly</a></li>
+            <li><a href="#care" class="font-body text-body-md text-on-surface-variant hover:text-primary" data-design-text-token="body-md">Solid Wood Care Guide</a></li>
+            <li><a href="#returns" class="font-body text-body-md text-on-surface-variant hover:text-primary" data-design-text-token="body-md">14-Day Returns</a></li>
+            <li><a href="#contact" class="font-body text-body-md text-on-surface-variant hover:text-primary" data-design-text-token="body-md">Contact Support</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-t border-outline-variant">
+        <div class="max-w-7xl mx-auto px-md lg:px-xl py-md flex flex-col sm:flex-row items-center justify-between gap-sm">
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">© 2026 FurnitureHub. All rights reserved.</p>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Prices inclusive of GST · Pan-India Delivery</p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const checkboxes = Array.from(document.querySelectorAll('.category-checkbox'));
+      const priceSlider = document.getElementById('price-range-slider');
+      const priceValue = document.getElementById('price-range-value');
+      const resetBtn = document.getElementById('reset-filters-btn');
+      const searchInput = document.getElementById('catalog-search-input');
+      const searchForm = document.getElementById('catalog-search-form');
+      const sortSelect = document.getElementById('sort-select');
+      const grid = document.getElementById('product-grid');
+      const cards = Array.from(document.querySelectorAll('.product-card'));
+      const resultsCount = document.getElementById('results-count');
+      const badge = document.getElementById('cart-badge-count');
+      const cartLink = document.getElementById('header-cart-link');
+
+      let cartCount = 2;
+
+      function formatInr(num) {
+        return '₹' + Number(num).toLocaleString('en-IN');
+      }
+
+      function applyFilters() {
+        const selectedCats = checkboxes.filter(function (cb) { return cb.checked; }).map(function (cb) { return cb.value; });
+        const maxPrice = Number(priceSlider.value);
+        const query = (searchInput.value || '').trim().toLowerCase();
+        let visibleCount = 0;
+
+        priceValue.textContent = 'Up to ' + formatInr(maxPrice);
+
+        cards.forEach(function (card) {
+          const cat = card.getAttribute('data-category');
+          const price = Number(card.getAttribute('data-price'));
+          const name = (card.getAttribute('data-name') || '').toLowerCase();
+
+          const matchesCat = selectedCats.length === 0 ? false : selectedCats.includes(cat);
+          const matchesPrice = price <= maxPrice;
+          const matchesQuery = !query || name.includes(query) || cat.toLowerCase().includes(query);
+
+          const show = matchesCat && matchesPrice && matchesQuery;
+          card.classList.toggle('hidden', !show);
+          if (show) visibleCount += 1;
+        });
+
+        resultsCount.textContent = visibleCount === 1 ? 'Showing 1 product' : 'Showing ' + visibleCount + ' products';
+      }
+
+      checkboxes.forEach(function (cb) {
+        cb.addEventListener('change', applyFilters);
+      });
+
+      priceSlider.addEventListener('input', applyFilters);
+      searchInput.addEventListener('input', applyFilters);
+      searchForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        applyFilters();
+      });
+
+      resetBtn.addEventListener('click', function () {
+        checkboxes.forEach(function (cb) { cb.checked = true; });
+        priceSlider.value = '75000';
+        searchInput.value = '';
+        applyFilters();
+      });
+
+      sortSelect.addEventListener('change', function () {
+        const mode = sortSelect.value;
+        const sorted = cards.slice().sort(function (a, b) {
+          if (mode === 'price-asc') {
+            return Number(a.getAttribute('data-price')) - Number(b.getAttribute('data-price'));
+          }
+          if (mode === 'price-desc') {
+            return Number(b.getAttribute('data-price')) - Number(a.getAttribute('data-price'));
+          }
+          return Number(b.getAttribute('data-newest')) - Number(a.getAttribute('data-newest'));
+        });
+        sorted.forEach(function (card) {
+          grid.appendChild(card);
+        });
+      });
+
+      cards.forEach(function (card) {
+        const decBtn = card.querySelector('.qty-dec');
+        const incBtn = card.querySelector('.qty-inc');
+        const qtyEl = card.querySelector('.qty-val');
+        const addBtn = card.querySelector('.add-to-cart-btn');
+
+        decBtn.addEventListener('click', function () {
+          const current = Number(qtyEl.textContent);
+          if (current > 1) qtyEl.textContent = String(current - 1);
+        });
+
+        incBtn.addEventListener('click', function () {
+          const current = Number(qtyEl.textContent);
+          if (current < 10) qtyEl.textContent = String(current + 1);
+        });
+
+        addBtn.addEventListener('click', function () {
+          const qty = Number(qtyEl.textContent);
+          cartCount += qty;
+          badge.textContent = String(cartCount);
+          cartLink.setAttribute('aria-label', 'Shopping cart with ' + cartCount + ' items');
+          const label = addBtn.querySelector('span');
+          const original = label.textContent;
+          label.textContent = 'Added (' + qty + ')';
+          addBtn.classList.remove('bg-primary');
+          addBtn.classList.add('bg-secondary');
+          setTimeout(function () {
+            label.textContent = original;
+            addBtn.classList.remove('bg-secondary');
+            addBtn.classList.add('bg-primary');
+          }, 900);
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

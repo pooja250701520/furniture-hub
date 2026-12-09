@@ -1,0 +1,21 @@
+{
+  "name": "furniturehub",
+  "version": "1.0.0",
+  "private": true,
+  "description": "FurnitureHub furniture shopping storefront",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "better-sqlite3": "^11.8.1",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "furniturehub": "file:",
+    "multer": "^2.0.2"
+  }
+}

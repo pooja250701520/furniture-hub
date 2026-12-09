@@ -1,0 +1,507 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FurnitureHub — Admin Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'walnut-brown': '#5A3E2B',
+        'sage-green': '#8A9A7B',
+        'warm-off-white': '#FAF7F2',
+        'light-beige': '#EDE3D6',
+        'charcoal': '#2B2B2B',
+        'primary': '#5A3E2B',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#FFEDE4',
+        'on-primary-container': '#2C1607',
+        'secondary': '#3D4B31',
+        'on-secondary': '#FFFFFF',
+        'accent': '#8A9A7B',
+        'on-accent': '#121F09',
+        'accent-tint': '#E5F6D3',
+        'on-accent-tint': '#121F09',
+        'surface': '#FAF7F2',
+        'on-surface': '#2B2B2B',
+        'surface-container-low': '#F3F0EB',
+        'surface-container': '#EDE3D6',
+        'surface-container-high': '#E5E2DD',
+        'surface-elevated': '#FFFFFF',
+        'on-surface-variant': '#50453E',
+        'outline': '#82746D',
+        'outline-variant': '#D3C3BB',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'success': '#3D4B31',
+        'on-success': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        'section': '64px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-surface text-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Fixed Left Sidebar (Dark Walnut Brown) -->
+    <aside aria-label="Admin navigation" class="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 min-h-[1024px] bg-primary text-on-primary p-lg justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-xl">
+        <!-- Brand Logo -->
+        <a href="#dashboard" class="inline-flex items-center gap-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-primary rounded">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-surface text-primary">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v5"></path>
+              <path d="M4 12h16v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-4Z"></path>
+              <path d="M6 18v2M18 18v2"></path>
+            </svg>
+          </span>
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-sm text-on-primary" data-design-text-token="headline-sm">FurnitureHub</span>
+            <span class="font-label text-label-md text-primary-container" data-design-text-token="label-md">Admin Console</span>
+          </div>
+        </a>
+
+        <!-- Menu Items -->
+        <nav class="flex flex-col gap-xs">
+          <a href="#dashboard" aria-current="page" class="flex items-center gap-sm px-md py-3 rounded-md bg-surface text-primary font-label text-label-lg" data-design-text-token="label-lg">
+            <span class="material-symbols-outlined" aria-hidden="true">dashboard</span>
+            <span>Dashboard</span>
+          </a>
+          <a href="#manage-products" class="flex items-center gap-sm px-md py-3 rounded-md text-primary-container hover:bg-secondary hover:text-on-secondary font-label text-label-lg transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">
+            <span class="material-symbols-outlined" aria-hidden="true">chair</span>
+            <span>Products</span>
+          </a>
+          <a href="#manage-categories" class="flex items-center gap-sm px-md py-3 rounded-md text-primary-container hover:bg-secondary hover:text-on-secondary font-label text-label-lg transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">
+            <span class="material-symbols-outlined" aria-hidden="true">category</span>
+            <span>Categories</span>
+          </a>
+          <a href="#recent-orders" class="flex items-center gap-sm px-md py-3 rounded-md text-primary-container hover:bg-secondary hover:text-on-secondary font-label text-label-lg transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">
+            <span class="material-symbols-outlined" aria-hidden="true">receipt_long</span>
+            <span>Orders</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Logout -->
+      <div class="pt-lg border-t border-outline-variant">
+        <a href="#logout" class="flex items-center gap-sm px-md py-3 rounded-md text-primary-container hover:bg-secondary hover:text-on-secondary font-label text-label-lg transition-colors duration-state-change ease-state-change" data-design-text-token="label-lg">
+          <span class="material-symbols-outlined" aria-hidden="true">logout</span>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Top Bar -->
+      <header class="bg-surface-elevated border-b border-outline-variant px-md lg:px-xl py-md flex items-center justify-between gap-md">
+        <div class="flex items-center gap-md">
+          <span class="lg:hidden font-headline text-title-lg text-primary whitespace-nowrap" data-design-text-token="title-lg">FurnitureHub</span>
+          <h1 class="hidden lg:block font-headline text-headline-md text-primary" data-design-text-token="headline-md">Dashboard</h1>
+        </div>
+
+        <div class="flex items-center gap-md shrink-0">
+          <div class="text-right">
+            <p class="font-title text-title-md text-on-surface whitespace-nowrap" data-design-text-token="title-md">Kavya Nair</p>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Store Manager</p>
+          </div>
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAz5CoPFIdoomLFiCwCWem3AcKrdooW2J6vTUJD2bdcuf8cA1GiLf-psGKbtX0uPIZ_0B87scGNvbeYg0iF8GwUenMWDloI_oyHZ7URPXJEWEI0jquHgBBC_TExuRbUv6yMMvlzDLu_dDPltJovCwyzfOCclgVH-lvpQzXOttrOFPTGQajkU79wdhfude-LRCxo_V3dTElwELVhk7S3bWa-8nYCAddzd937AHg_oT1948nbXvxb" alt="Kavya Nair, Store Manager" class="w-10 h-10 rounded-full object-cover border border-outline-variant shrink-0">
+        </div>
+      </header>
+
+      <!-- Mobile Admin Nav -->
+      <nav aria-label="Mobile admin navigation" class="flex lg:hidden items-center justify-between gap-sm px-md py-sm bg-primary text-on-primary overflow-x-auto">
+        <a href="#dashboard" aria-current="page" class="px-sm py-xs rounded bg-surface text-primary font-label text-label-md shrink-0" data-design-text-token="label-md">Dashboard</a>
+        <a href="#manage-products" class="px-sm py-xs rounded text-primary-container font-label text-label-md shrink-0" data-design-text-token="label-md">Products</a>
+        <a href="#manage-categories" class="px-sm py-xs rounded text-primary-container font-label text-label-md shrink-0" data-design-text-token="label-md">Categories</a>
+        <a href="#recent-orders" class="px-sm py-xs rounded text-primary-container font-label text-label-md shrink-0" data-design-text-token="label-md">Orders</a>
+        <a href="#logout" class="px-sm py-xs rounded text-primary-container font-label text-label-md shrink-0" data-design-text-token="label-md">Logout</a>
+      </nav>
+
+      <!-- Main Dashboard Content -->
+      <main id="dashboard" class="flex-1 p-md lg:p-xl flex flex-col gap-xl max-w-7xl w-full mx-auto">
+
+        <!-- Four Summary Cards -->
+        <section aria-label="Key store metrics" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-lg">
+          <!-- Card 1: Total Products -->
+          <article class="bg-surface-container rounded-md p-lg shadow-sm flex items-center justify-between gap-md">
+            <div class="flex flex-col gap-xs">
+              <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Total Products</span>
+              <span class="font-headline text-headline-lg text-primary tabular-nums" data-design-text-token="headline-lg">48</span>
+            </div>
+            <span class="w-12 h-12 rounded-md bg-surface-elevated text-primary inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined" aria-hidden="true">inventory_2</span>
+            </span>
+          </article>
+
+          <!-- Card 2: Total Categories -->
+          <article class="bg-surface-container rounded-md p-lg shadow-sm flex items-center justify-between gap-md">
+            <div class="flex flex-col gap-xs">
+              <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Total Categories</span>
+              <span id="total-categories-count" class="font-headline text-headline-lg text-primary tabular-nums" data-design-text-token="headline-lg">6</span>
+            </div>
+            <span class="w-12 h-12 rounded-md bg-surface-elevated text-secondary inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined" aria-hidden="true">category</span>
+            </span>
+          </article>
+
+          <!-- Card 3: Total Orders -->
+          <article class="bg-surface-container rounded-md p-lg shadow-sm flex items-center justify-between gap-md">
+            <div class="flex flex-col gap-xs">
+              <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Total Orders</span>
+              <span class="font-headline text-headline-lg text-primary tabular-nums" data-design-text-token="headline-lg">142</span>
+            </div>
+            <span class="w-12 h-12 rounded-md bg-surface-elevated text-primary inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined" aria-hidden="true">receipt_long</span>
+            </span>
+          </article>
+
+          <!-- Card 4: Pending Orders -->
+          <article class="bg-surface-container rounded-md p-lg shadow-sm flex items-center justify-between gap-md">
+            <div class="flex flex-col gap-xs">
+              <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Pending Orders</span>
+              <span class="font-headline text-headline-lg text-primary tabular-nums" data-design-text-token="headline-lg">9</span>
+            </div>
+            <span class="w-12 h-12 rounded-md bg-accent-tint text-on-accent-tint inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined" aria-hidden="true">pending_actions</span>
+            </span>
+          </article>
+        </section>
+
+        <!-- Lower Workspace Grid: Recent Orders (Left) + Manage Products & Category (Right) -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-xl items-start">
+
+          <!-- Recent Orders Table (7 cols) -->
+          <section id="recent-orders" aria-labelledby="recent-orders-heading" class="xl:col-span-7 bg-surface-container rounded-md p-lg shadow-sm flex flex-col gap-md">
+            <div class="flex items-center justify-between gap-md pb-sm border-b border-outline-variant">
+              <h2 id="recent-orders-heading" class="font-headline text-headline-sm text-primary" data-design-text-token="headline-sm">Recent Orders</h2>
+              <span class="font-label text-label-md text-on-surface-variant tabular-nums" data-design-text-token="label-md">5 latest orders</span>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-outline-variant">
+                    <th scope="col" class="py-sm pr-md font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Order ID</th>
+                    <th scope="col" class="py-sm pr-md font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Customer</th>
+                    <th scope="col" class="py-sm pr-md font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Date</th>
+                    <th scope="col" class="py-sm pr-md font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Amount</th>
+                    <th scope="col" class="py-sm pr-md font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Status</th>
+                    <th scope="col" class="py-sm font-label text-label-md text-on-surface-variant text-right" data-design-text-token="label-md">Action</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline-variant">
+                  <tr>
+                    <td class="py-md pr-md font-title text-title-md text-primary tabular-nums whitespace-nowrap" data-design-text-token="title-md">FH-00123</td>
+                    <td class="py-md pr-md font-body text-body-md text-on-surface whitespace-nowrap" data-design-text-token="body-md">Ananya Sharma</td>
+                    <td class="py-md pr-md font-body text-body-sm text-on-surface-variant tabular-nums whitespace-nowrap" data-design-text-token="body-sm">Dec 8</td>
+                    <td class="py-md pr-md font-title text-title-md text-on-surface tabular-nums whitespace-nowrap" data-design-text-token="title-md">₹1,16,300</td>
+                    <td class="py-md pr-md">
+                      <select aria-label="Order FH-00123 status" class="rounded-md bg-surface-elevated border border-outline-variant px-sm py-xs font-label text-label-md text-on-surface focus:ring-2 focus:ring-primary">
+                        <option value="Processing" selected>Processing</option>
+                        <option value="Shipped">Shipped</option>
+                        <option value="Delivered">Delivered</option>
+                      </select>
+                    </td>
+                    <td class="py-md text-right">
+                      <button type="button" aria-label="View order FH-00123" class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-surface-elevated border border-outline-variant text-primary hover:bg-surface-container-low">
+                        <span class="material-symbols-outlined" aria-hidden="true">visibility</span>
+                      </button>
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td class="py-md pr-md font-title text-title-md text-primary tabular-nums whitespace-nowrap" data-design-text-token="title-md">FH-00122</td>
+                    <td class="py-md pr-md font-body text-body-md text-on-surface whitespace-nowrap" data-design-text-token="body-md">Rohan Kulkarni</td>
+                    <td class="py-md pr-md font-body text-body-sm text-on-surface-variant tabular-nums whitespace-nowrap" data-design-text-token="body-sm">Dec 7</td>
+                    <td class="py-md pr-md font-title text-title-md text-on-surface tabular-nums whitespace-nowrap" data-design-text-token="title-md">₹58,500</td>
+                    <td class="py-md pr-md">
+                      <select aria-label="Order FH-00122 status" class="rounded-md bg-surface-elevated border border-outline-variant px-sm py-xs font-label text-label-md text-on-surface focus:ring-2 focus:ring-primary">
+                        <option value="Processing">Processing</option>
+                        <option value="Shipped" selected>Shipped</option>
+                        <option value="Delivered">Delivered</option>
+                      </select>
+                    </td>
+                    <td class="py-md text-right">
+                      <button type="button" aria-label="View order FH-00122" class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-surface-elevated border border-outline-variant text-primary hover:bg-surface-container-low">
+                        <span class="material-symbols-outlined" aria-hidden="true">visibility</span>
+                      </button>
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td class="py-md pr-md font-title text-title-md text-primary tabular-nums whitespace-nowrap" data-design-text-token="title-md">FH-00121</td>
+                    <td class="py-md pr-md font-body text-body-md text-on-surface whitespace-nowrap" data-design-text-token="body-md">Priya Menon</td>
+                    <td class="py-md pr-md font-body text-body-sm text-on-surface-variant tabular-nums whitespace-nowrap" data-design-text-token="body-sm">Dec 6</td>
+                    <td class="py-md pr-md font-title text-title-md text-on-surface tabular-nums whitespace-nowrap" data-design-text-token="title-md">₹34,500</td>
+                    <td class="py-md pr-md">
+                      <select aria-label="Order FH-00121 status" class="rounded-md bg-surface-elevated border border-outline-variant px-sm py-xs font-label text-label-md text-on-surface focus:ring-2 focus:ring-primary">
+                        <option value="Processing">Processing</option>
+                        <option value="Shipped">Shipped</option>
+                        <option value="Delivered" selected>Delivered</option>
+                      </select>
+                    </td>
+                    <td class="py-md text-right">
+                      <button type="button" aria-label="View order FH-00121" class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-surface-elevated border border-outline-variant text-primary hover:bg-surface-container-low">
+                        <span class="material-symbols-outlined" aria-hidden="true">visibility</span>
+                      </button>
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td class="py-md pr-md font-title text-title-md text-primary tabular-nums whitespace-nowrap" data-design-text-token="title-md">FH-00120</td>
+                    <td class="py-md pr-md font-body text-body-md text-on-surface whitespace-nowrap" data-design-text-token="body-md">Vikram Joshi</td>
+                    <td class="py-md pr-md font-body text-body-sm text-on-surface-variant tabular-nums whitespace-nowrap" data-design-text-token="body-sm">Dec 5</td>
+                    <td class="py-md pr-md font-title text-title-md text-on-surface tabular-nums whitespace-nowrap" data-design-text-token="title-md">₹64,900</td>
+                    <td class="py-md pr-md">
+                      <select aria-label="Order FH-00120 status" class="rounded-md bg-surface-elevated border border-outline-variant px-sm py-xs font-label text-label-md text-on-surface focus:ring-2 focus:ring-primary">
+                        <option value="Processing" selected>Processing</option>
+                        <option value="Shipped">Shipped</option>
+                        <option value="Delivered">Delivered</option>
+                      </select>
+                    </td>
+                    <td class="py-md text-right">
+                      <button type="button" aria-label="View order FH-00120" class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-surface-elevated border border-outline-variant text-primary hover:bg-surface-container-low">
+                        <span class="material-symbols-outlined" aria-hidden="true">visibility</span>
+                      </button>
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td class="py-md pr-md font-title text-title-md text-primary tabular-nums whitespace-nowrap" data-design-text-token="title-md">FH-00119</td>
+                    <td class="py-md pr-md font-body text-body-md text-on-surface whitespace-nowrap" data-design-text-token="body-md">Neha Kapoor</td>
+                    <td class="py-md pr-md font-body text-body-sm text-on-surface-variant tabular-nums whitespace-nowrap" data-design-text-token="body-sm">Dec 4</td>
+                    <td class="py-md pr-md font-title text-title-md text-on-surface tabular-nums whitespace-nowrap" data-design-text-token="title-md">₹19,400</td>
+                    <td class="py-md pr-md">
+                      <select aria-label="Order FH-00119 status" class="rounded-md bg-surface-elevated border border-outline-variant px-sm py-xs font-label text-label-md text-on-surface focus:ring-2 focus:ring-primary">
+                        <option value="Processing">Processing</option>
+                        <option value="Shipped">Shipped</option>
+                        <option value="Delivered" selected>Delivered</option>
+                      </select>
+                    </td>
+                    <td class="py-md text-right">
+                      <button type="button" aria-label="View order FH-00119" class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-surface-elevated border border-outline-variant text-primary hover:bg-surface-container-low">
+                        <span class="material-symbols-outlined" aria-hidden="true">visibility</span>
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Right Column: Manage Products & Add / Edit Category (5 cols) -->
+          <div class="xl:col-span-5 flex flex-col gap-xl">
+
+            <!-- Manage Products Panel -->
+            <section id="manage-products" aria-labelledby="manage-products-heading" class="bg-surface-container rounded-md p-lg shadow-sm flex flex-col gap-md">
+              <div class="flex flex-wrap items-center justify-between gap-sm pb-sm border-b border-outline-variant">
+                <h2 id="manage-products-heading" class="font-headline text-headline-sm text-primary" data-design-text-token="headline-sm">Manage Products</h2>
+                <!-- COMPONENT: button-primary -->
+                <button type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-xs px-md py-3 rounded-md bg-primary text-on-primary font-label text-label-lg shadow-sm hover:opacity-90 transition-opacity duration-state-change ease-state-change">
+                  <span data-design-text-token="label-lg">+ Add Product</span>
+                </button>
+              </div>
+
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="border-b border-outline-variant">
+                      <th scope="col" class="py-xs pr-sm font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Product</th>
+                      <th scope="col" class="py-xs pr-sm font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Category</th>
+                      <th scope="col" class="py-xs pr-sm font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Price</th>
+                      <th scope="col" class="py-xs font-label text-label-md text-on-surface-variant text-right" data-design-text-token="label-md">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-outline-variant">
+                    <tr>
+                      <td class="py-sm pr-sm">
+                        <div class="flex items-center gap-sm">
+                          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAQBLf1X5KXT592nmuzuBK55whFOC1Oqj4d2tllROM9gnJ3q2NvXrbabV1e5p_teCNVRur8XxMCrzIHyLYeIrZJ-Gi3CQz5oeDDYU1e5iVDotEeJBzti_fYQFzazUs9ZBHQk3r7tIbtj-mz4FYvNhJ4JXl7JR7_djJ-Cxm5JaATysSYTA_jeIFIUXeOyh-UaZpkf535PXCWgB4k3hSADYfF5Vsqw9GKr5b74MJwSHtEmwDcMxncSzdr5g" alt="Aarav Sofa" class="w-10 h-10 object-cover rounded bg-surface-elevated shrink-0">
+                          <span class="font-label text-label-lg text-on-surface whitespace-nowrap" data-design-text-token="label-lg">Aarav Sofa</span>
+                        </div>
+                      </td>
+                      <td class="py-sm pr-sm font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Sofas</td>
+                      <td class="py-sm pr-sm font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">₹44,900</td>
+                      <td class="py-sm text-right whitespace-nowrap">
+                        <button type="button" aria-label="Edit Aarav Sofa" class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-surface-elevated border border-outline-variant text-primary hover:bg-surface-container-low mr-xs">
+                          <span class="material-symbols-outlined" aria-hidden="true">edit</span>
+                        </button>
+                        <button type="button" aria-label="Delete Aarav Sofa" class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-surface-elevated border border-outline-variant text-error hover:bg-surface-container-low">
+                          <span class="material-symbols-outlined" aria-hidden="true">delete</span>
+                        </button>
+                      </td>
+                    </tr>
+
+                    <tr>
+                      <td class="py-sm pr-sm">
+                        <div class="flex items-center gap-sm">
+                          <img src="https://lh3.googleusercontent.com/aida/ALJJyrByKxnJtqXt0YEhXd6osFOtkDZbJ-grzNR3eh0G9wuawlWzgnSD23tgaw9nR3R4NyPLeQBoaXqMlb5yvCcLcd9kpClJP4hiXbmEQuVVBox1ndEwaTbdtY7jlyCcrATT4bjKcUGZd5Ob_ow-UrieahXgV6CXNwHFWs7Psa4ho1IHLy8trQ0n_4f2z3AuoPwcN8-JBk6jCkPC_kMVW9mH9BrGxscDoiGdlgGJmkMexVRvYk1HJ360I1NuyA" alt="Ashoka Bed" class="w-10 h-10 object-cover rounded bg-surface-elevated shrink-0">
+                          <span class="font-label text-label-lg text-on-surface whitespace-nowrap" data-design-text-token="label-lg">Ashoka Bed</span>
+                        </div>
+                      </td>
+                      <td class="py-sm pr-sm font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Beds</td>
+                      <td class="py-sm pr-sm font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">₹58,500</td>
+                      <td class="py-sm text-right whitespace-nowrap">
+                        <button type="button" aria-label="Edit Ashoka Bed" class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-surface-elevated border border-outline-variant text-primary hover:bg-surface-container-low mr-xs">
+                          <span class="material-symbols-outlined" aria-hidden="true">edit</span>
+                        </button>
+                        <button type="button" aria-label="Delete Ashoka Bed" class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-surface-elevated border border-outline-variant text-error hover:bg-surface-container-low">
+                          <span class="material-symbols-outlined" aria-hidden="true">delete</span>
+                        </button>
+                      </td>
+                    </tr>
+
+                    <tr>
+                      <td class="py-sm pr-sm">
+                        <div class="flex items-center gap-sm">
+                          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBSpgRTbh_t-lXDbk1e7qaTBU2JGaTI0INTbS1yDbDwlFFvEaUh5Ee5h3Qxhp8xhNkJGVPuFOCB-jIRtvR3YLYS0M9f0oMR-B8ROSrzEzKPutDOri7kpVNd9nNysVNCjj_jWpzNoO_kBDNwVR0PXWnKM0h_lwHu7vRR_Q7oV0dTc39kh24usqa4cylVuiF8hBD9C1aTpJyR6XpPBHyhctblWxfilGgQ7CdmCBnGt9njB7OKtrp9tDMt8r4Zrw" alt="Kaveri Table" class="w-10 h-10 object-cover rounded bg-surface-elevated shrink-0">
+                          <span class="font-label text-label-lg text-on-surface whitespace-nowrap" data-design-text-token="label-lg">Kaveri Table</span>
+                        </div>
+                      </td>
+                      <td class="py-sm pr-sm font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Tables</td>
+                      <td class="py-sm pr-sm font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">₹52,000</td>
+                      <td class="py-sm text-right whitespace-nowrap">
+                        <button type="button" aria-label="Edit Kaveri Table" class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-surface-elevated border border-outline-variant text-primary hover:bg-surface-container-low mr-xs">
+                          <span class="material-symbols-outlined" aria-hidden="true">edit</span>
+                        </button>
+                        <button type="button" aria-label="Delete Kaveri Table" class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-surface-elevated border border-outline-variant text-error hover:bg-surface-container-low">
+                          <span class="material-symbols-outlined" aria-hidden="true">delete</span>
+                        </button>
+                      </td>
+                    </tr>
+
+                    <tr>
+                      <td class="py-sm pr-sm">
+                        <div class="flex items-center gap-sm">
+                          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDyEX1WyMfsEXuysITfm8apgWpXySofHeJJui3JIdsQM8p-LMpU8p8AwcmV9c89Ei6puBCrZqmtGBT9EcS_SVbbWYiP7fnMAn-yXzJPzup_GF8dvzfgXbiAzuAi8kWAWcpRXN74i0dSRbsdc5lnt1w6v_hFLps-QLKLVxvLZmYJC7hzOkE7NiW26U9GtTPKjE9ha8EB3TqZKPRqFEBFIOpkUmdZuGfZDu3AMf_jmZH-rgTsjJuHdyN83jbaZw" alt="Mira Wardrobe" class="w-10 h-10 object-cover rounded bg-surface-elevated shrink-0">
+                          <span class="font-label text-label-lg text-on-surface whitespace-nowrap" data-design-text-token="label-lg">Mira Wardrobe</span>
+                        </div>
+                      </td>
+                      <td class="py-sm pr-sm font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Wardrobes</td>
+                      <td class="py-sm pr-sm font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">₹64,900</td>
+                      <td class="py-sm text-right whitespace-nowrap">
+                        <button type="button" aria-label="Edit Mira Wardrobe" class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-surface-elevated border border-outline-variant text-primary hover:bg-surface-container-low mr-xs">
+                          <span class="material-symbols-outlined" aria-hidden="true">edit</span>
+                        </button>
+                        <button type="button" aria-label="Delete Mira Wardrobe" class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-surface-elevated border border-outline-variant text-error hover:bg-surface-container-low">
+                          <span class="material-symbols-outlined" aria-hidden="true">delete</span>
+                        </button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <!-- Add / Edit Category Card -->
+            <section id="manage-categories" aria-labelledby="category-card-heading" class="bg-surface-container rounded-md p-lg shadow-sm flex flex-col gap-md">
+              <h2 id="category-card-heading" class="font-headline text-headline-sm text-primary pb-sm border-b border-outline-variant" data-design-text-token="headline-sm">Add / Edit Category</h2>
+
+              <form id="category-form" class="flex flex-col gap-sm">
+                <label for="category-name-input" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Category Name</label>
+                <div class="flex items-center gap-sm">
+                  <input id="category-name-input" type="text" placeholder="e.g., Accent Lighting" class="flex-1 min-w-0 rounded-md bg-surface-elevated border border-outline-variant px-md py-2.5 font-body text-body-md text-on-surface focus:ring-2 focus:ring-primary focus:border-primary">
+                  <!-- COMPONENT: button-primary -->
+                  <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="shrink-0 inline-flex items-center justify-center px-lg py-3 rounded-md bg-primary text-on-primary font-label text-label-lg shadow-sm hover:opacity-90 transition-opacity duration-state-change ease-state-change">
+                    <span data-design-text-token="label-lg">Save</span>
+                  </button>
+                </div>
+                <p id="category-feedback" class="hidden font-body text-body-sm text-secondary" data-design-text-token="body-sm">Category saved.</p>
+              </form>
+            </section>
+
+          </div>
+
+        </div>
+
+      </main>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      const catForm = document.getElementById('category-form');
+      const catInput = document.getElementById('category-name-input');
+      const catFeedback = document.getElementById('category-feedback');
+      const catCount = document.getElementById('total-categories-count');
+
+      catForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const val = catInput.value.trim();
+        if (!val) return;
+        catFeedback.textContent = 'Saved category "' + val + '".';
+        catFeedback.classList.remove('hidden');
+        catCount.textContent = String(Number(catCount.textContent) + 1);
+        catInput.value = '';
+      });
+    })();
+  </script>
+
+
+</body></html>
