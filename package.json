@@ -8,14 +8,13 @@
     "start": "node server/server.js"
   },
   "engines": {
-    "node": ">=18"
+    "node": "22.x"
   },
   "dependencies": {
     "bcryptjs": "^3.0.2",
     "better-sqlite3": "^11.8.1",
     "dotenv": "^16.4.7",
     "express": "^4.21.2",
-    "furniturehub": "file:",
     "multer": "^2.0.2"
   }
 }
