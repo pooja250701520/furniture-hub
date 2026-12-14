@@ -168,6 +168,17 @@ const products = [
   ['wardrobes', 'Nilaya 4-Door Wardrobe', 'nilaya-4-door-wardrobe', 'A spacious four-door wardrobe for a calm, uncluttered bedroom.', 'Natural oak & soft-close hardware', 78900, 0],
 ];
 
+const productImages = {
+  'kiran-ergonomic-chair': '/images/kiran ergonomic chair .jpeg',
+  'meera-cane-lounge-chair': '/images/meera cane lounge chair.jpeg',
+  'vihaan-sculpted-dining-chair': '/images/vihaan-sculpted-dining-chair-in-solid-walnut-with-beige-upholstered-seat.png',
+  'kaveri-oak-dining-table': '/images/kaveri oak dinning table .jpeg',
+  'devon-teak-coffee-table': '/images/devon teak coffee table.jpeg',
+  'nisha-walnut-sideboard': '/images/nisha walnut sideboard.jpeg',
+  'mira-3-door-wardrobe': '/images/3 door wardrobe.jpeg',
+  'tara-2-door-wardrobe': '/images/tara 2 door wardrobe.jpeg',
+};
+
 const productCount = db.prepare('SELECT COUNT(*) AS count FROM products').get().count;
 if (productCount === 0) {
   const categoryId = Object.fromEntries(
@@ -187,14 +198,21 @@ if (productCount === 0) {
         description,
         material,
         price,
-        slug === 'vihaan-sculpted-dining-chair'
-          ? '/images/vihaan-sculpted-dining-chair-in-solid-walnut-with-beige-upholstered-seat.png'
-          : '/images/product-placeholder.svg',
+        productImages[slug] || '/images/product-placeholder.svg',
         featured,
       );
     }
   });
   insertProducts(products);
+}
+
+const updatePlaceholderImage = db.prepare(`
+  UPDATE products
+  SET image_url = ?
+  WHERE slug = ? AND image_url = '/images/product-placeholder.svg'
+`);
+for (const [slug, imageUrl] of Object.entries(productImages)) {
+  updatePlaceholderImage.run(imageUrl, slug);
 }
 
 module.exports = { db, hashPassword };
