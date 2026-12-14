@@ -175,6 +175,8 @@ const productImages = {
   'kaveri-oak-dining-table': '/images/kaveri oak dinning table .jpeg',
   'devon-teak-coffee-table': '/images/devon teak coffee table.jpeg',
   'nisha-walnut-sideboard': '/images/nisha walnut sideboard.jpeg',
+  'zoya-queen-platform-bed': '/images/zoya queen platform bed.jpeg',
+  'veda-solid-wood-bed': '/images/veda solid wood bed.jpeg',
   'mira-3-door-wardrobe': '/images/3 door wardrobe.jpeg',
   'tara-2-door-wardrobe': '/images/tara 2 door wardrobe.jpeg',
 };
