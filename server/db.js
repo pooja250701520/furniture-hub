@@ -169,6 +169,10 @@ const products = [
 ];
 
 const productImages = {
+  'aarav-3-seater-sofa': '/images/aarav 3 seater sofa.jpeg',
+  'rhea-2-seater-sofa': '/images/rhea 2 seater sofa.jpeg',
+  'ira-loveseat-sofa': '/images/ira loveseat soa.jpeg',
+  'ashoka-king-size-bed': '/images/ashoka king size bed.jpeg',
   'kiran-ergonomic-chair': '/images/kiran ergonomic chair .jpeg',
   'meera-cane-lounge-chair': '/images/meera cane lounge chair.jpeg',
   'vihaan-sculpted-dining-chair': '/images/vihaan-sculpted-dining-chair-in-solid-walnut-with-beige-upholstered-seat.png',
