@@ -6,6 +6,13 @@ const { randomBytes, scryptSync, timingSafeEqual } = require('node:crypto');
 const bcrypt = require('bcryptjs');
 const multer = require('multer');
 const { db, hashPassword } = require('./db');
+const {
+  authStoreEnabled,
+  createAuthUser,
+  findAuthUser,
+  initializeAuthStore,
+  updateAuthPassword,
+} = require('./auth-store');
 
 const app = express();
 const port = Number(process.env.PORT) || 3000;
@@ -44,6 +51,30 @@ app.use(express.static(publicDirectory));
 
 function sendError(res, status, message) {
   return res.status(status).json({ error: message });
+}
+
+function asyncRoute(handler) {
+  return (req, res, next) => Promise.resolve(handler(req, res, next)).catch(next);
+}
+
+function syncCustomerUser(user, passwordHash) {
+  const existing = db.prepare('SELECT id, is_admin AS isAdmin FROM users WHERE email = ?').get(user.email);
+  if (existing && existing.isAdmin) return null;
+  if (existing) {
+    db.prepare(`
+      UPDATE users SET name = ?, phone = ?, password_hash = ? WHERE id = ?
+    `).run(user.name, user.phone, passwordHash, existing.id);
+    return { id: existing.id, email: user.email, name: user.name, phone: user.phone };
+  }
+  const result = db.prepare(`
+    INSERT INTO users (email, name, phone, password_hash, is_admin) VALUES (?, ?, ?, ?, 0)
+  `).run(user.email, user.name, user.phone, passwordHash);
+  return {
+    id: Number(result.lastInsertRowid),
+    email: user.email,
+    name: user.name,
+    phone: user.phone,
+  };
 }
 
 function slugify(value) {
@@ -197,7 +228,7 @@ function createCustomerSession(user, res) {
   });
 }
 
-app.post('/api/auth/register', (req, res) => {
+app.post('/api/auth/register', asyncRoute(async (req, res) => {
   const name = typeof req.body?.name === 'string' ? req.body.name.trim() : '';
   const email = typeof req.body?.email === 'string' ? req.body.email.trim().toLowerCase() : '';
   const phone = typeof req.body?.phone === 'string' ? req.body.phone.trim() : '';
@@ -210,19 +241,75 @@ app.post('/api/auth/register', (req, res) => {
   if (password.length < 8 || Buffer.byteLength(password, 'utf8') > 72) {
     return sendError(res, 400, 'Password must be at least 8 characters and no more than 72 UTF-8 bytes.');
   }
-  if (db.prepare('SELECT id FROM users WHERE email = ?').get(email)) {
+  const existingLocalUser = db.prepare('SELECT id FROM users WHERE email = ?').get(email);
+  if (existingLocalUser) {
     return sendError(res, 409, 'An account with that email already exists. Sign in instead.');
   }
-  const result = db.prepare(`
-    INSERT INTO users (email, name, phone, password_hash, is_admin) VALUES (?, ?, ?, ?, 0)
-  `).run(email, name, phone, hashPassword(password));
-  const user = { id: Number(result.lastInsertRowid), email, name, phone };
+  const passwordHash = hashPassword(password);
+  let user;
+  if (authStoreEnabled) {
+    try {
+      const authUser = await createAuthUser({ email, name, phone, passwordHash });
+      user = syncCustomerUser(authUser, passwordHash);
+    } catch (error) {
+      if (error.code === '23505') {
+        return sendError(res, 409, 'An account with that email already exists. Sign in instead.');
+      }
+      throw error;
+    }
+  } else {
+    const result = db.prepare(`
+      INSERT INTO users (email, name, phone, password_hash, is_admin) VALUES (?, ?, ?, ?, 0)
+    `).run(email, name, phone, passwordHash);
+    user = { id: Number(result.lastInsertRowid), email, name, phone };
+  }
+  if (!user) return sendError(res, 409, 'An account with that email already exists. Sign in instead.');
   return createCustomerSession(user, res);
-});
+}));
 
-app.post('/api/auth/login', (req, res) => {
+app.post('/api/auth/login', asyncRoute(async (req, res) => {
   const email = typeof req.body?.email === 'string' ? req.body.email.trim().toLowerCase() : '';
   const password = typeof req.body?.password === 'string' ? req.body.password : '';
+  if (authStoreEnabled) {
+    let authUser = await findAuthUser(email);
+    if (authUser) {
+      if (!verifyPassword(password, authUser.passwordHash)) {
+        return sendError(res, 401, 'The email or password is incorrect.');
+      }
+    } else {
+      const legacyUser = db.prepare(`
+        SELECT id, email, name, phone, password_hash AS passwordHash
+        FROM users WHERE email = ? AND is_admin = 0
+      `).get(email);
+      if (!legacyUser || !verifyPassword(password, legacyUser.passwordHash)) {
+        return sendError(res, 401, 'The email or password is incorrect.');
+      }
+      try {
+        authUser = await createAuthUser({
+          email,
+          name: legacyUser.name,
+          phone: legacyUser.phone || '',
+          passwordHash: legacyUser.passwordHash,
+        });
+      } catch (error) {
+        if (error.code !== '23505') throw error;
+        authUser = await findAuthUser(email);
+        if (!authUser || !verifyPassword(password, authUser.passwordHash)) {
+          return sendError(res, 401, 'The email or password is incorrect.');
+        }
+      }
+    }
+
+    let passwordHash = authUser.passwordHash;
+    if (passwordHash.startsWith('scrypt$') && Buffer.byteLength(password, 'utf8') <= 72) {
+      passwordHash = hashPassword(password);
+      await updateAuthPassword(email, passwordHash);
+    }
+    const user = syncCustomerUser(authUser, passwordHash);
+    if (!user) return sendError(res, 401, 'The email or password is incorrect.');
+    return createCustomerSession(user, res);
+  }
+
   const user = db.prepare(`
     SELECT id, email, name, phone, password_hash AS passwordHash
     FROM users WHERE email = ? AND is_admin = 0
@@ -234,7 +321,7 @@ app.post('/api/auth/login', (req, res) => {
     db.prepare('UPDATE users SET password_hash = ? WHERE id = ?').run(hashPassword(password), user.id);
   }
   return createCustomerSession(user, res);
-});
+}));
 
 app.post('/api/auth/logout', requireCustomer, (req, res) => {
   const token = req.get('authorization').slice(7);
@@ -857,6 +944,13 @@ app.use((error, req, res, next) => {
   return sendError(res, 500, 'An unexpected server error occurred.');
 });
 
-app.listen(port, () => {
-  console.log(`FurnitureHub is running at http://localhost:${port}`);
-});
+initializeAuthStore()
+  .then(() => {
+    app.listen(port, () => {
+      console.log(`FurnitureHub is running at http://localhost:${port}`);
+    });
+  })
+  .catch((error) => {
+    console.error('Unable to initialize the authentication database.', error);
+    process.exitCode = 1;
+  });
