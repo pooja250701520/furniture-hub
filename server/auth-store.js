@@ -5,9 +5,7 @@ const pool = process.env.DATABASE_URL
     connectionString: process.env.DATABASE_URL,
     max: 5,
     connectionTimeoutMillis: 10000,
-    ssl: {
-  rejectUnauthorized: false
-},
+    ssl: true
   })
   : null;
 

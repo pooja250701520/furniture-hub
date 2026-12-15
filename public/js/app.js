@@ -545,6 +545,12 @@ function productDataAttributes(product) {
 }
 
 function stitchProductCard(product) {
+  const cartItem = cartState.items.find((item) => item.productId === product.id);
+  const maxQuantity = Math.min(product.stock, 10);
+  const quantity = cartItem
+    ? Math.min(cartItem.quantity, maxQuantity)
+    : 0;
+  const inCart = Boolean(cartItem);
   return `
     <article class="stitch-product-card">
       <div class="stitch-product-image">${imageMarkup(product.imageUrl, `${product.name} — ${product.material}`, '')}</div>
@@ -556,14 +562,48 @@ function stitchProductCard(product) {
         </header>
         <footer class="stitch-product-actions">
           <div class="catalog-quantity" aria-label="Quantity selector">
-            <button type="button" data-catalog-quantity-step="-1" disabled aria-label="Decrease quantity">−</button>
-            <span data-quantity-value>1</span>
-            <button type="button" data-catalog-quantity-step="1" ${product.stock <= 1 ? 'disabled' : ''} aria-label="Increase quantity">+</button>
+            <button type="button" data-catalog-quantity-step="-1" ${quantity <= 0 ? 'disabled' : ''} aria-label="Decrease quantity">−</button>
+            <span data-quantity-value>${quantity}</span>
+            <button type="button" data-catalog-quantity-step="1" ${quantity >= maxQuantity ? 'disabled' : ''} aria-label="Increase quantity">+</button>
           </div>
-          <button class="button button-primary stitch-add-to-cart" type="button" ${productDataAttributes(product)} ${product.stock < 1 ? 'disabled' : ''}>Add to Cart</button>
+          <button class="button button-primary stitch-add-to-cart" type="button" ${productDataAttributes(product)} ${product.stock < 1 || (!inCart && quantity === 0) ? 'disabled' : ''}>${inCart ? 'Update Cart' : 'Add to Cart'}</button>
         </footer>
       </div>
     </article>`;
+}
+
+async function updateProductCart(product, quantity, button) {
+  button.disabled = true;
+  try {
+    const existing = cartState.items.some((item) => item.productId === product.id);
+    if (isCustomerLoggedIn()) {
+      const method = quantity === 0 ? 'DELETE' : existing ? 'PATCH' : 'POST';
+      cartState = await request(
+        existing ? `/api/cart/items/${product.id}` : '/api/cart/items',
+        {
+          method,
+          body: JSON.stringify({ productId: product.id, quantity }),
+        },
+      );
+      updateCartBadge(cartState.count);
+    } else {
+      const items = readGuestCart().items;
+      const guestItemIndex = items.findIndex((item) => item.productId === product.id);
+      const guestItem = items[guestItemIndex];
+      if (guestItem) {
+        if (quantity === 0) items.splice(guestItemIndex, 1);
+        else Object.assign(guestItem, product, { quantity });
+      } else if (quantity > 0) {
+        items.push({ ...product, productId: product.id, quantity });
+      }
+      saveGuestCart(items);
+    }
+    button.textContent = quantity > 0 ? 'Update Cart' : 'Add to Cart';
+    button.disabled = quantity === 0 || product.stock < 1;
+  } catch (error) {
+    button.disabled = false;
+    window.alert(error.message);
+  }
 }
 
 function renderProductPagination(pagination) {
@@ -922,6 +962,14 @@ function renderCheckout(cart, address = {}) {
                   </span>
                   <span class="payment-option-description">Google Pay, PhonePe, BHIM</span>
                 </label>
+                <div class="upi-payment-details" id="upi-payment-details" hidden aria-live="polite">
+                  <img class="upi-payment-qr" src="/images/QrCode.jpeg" alt="FurnitureHub UPI payment QR code">
+                  <div class="upi-payment-copy">
+                    <p>Scan this QR code using Google Pay, PhonePe or Paytm.</p>
+                    <p class="upi-payment-amount">Pay exactly <strong>${money(cart.total)}</strong></p>
+                    <p class="upi-payment-pending" role="status">Payment remains pending until verified. Displaying this QR code does not confirm payment.</p>
+                  </div>
+                </div>
                 <div class="checkout-card-option" id="card-option-wrapper">
                   <label class="payment-option-main checkout-card-label">
                     <input type="radio" name="paymentMethod" value="card">
@@ -996,8 +1044,10 @@ function renderCheckout(cart, address = {}) {
 
 function updatePaymentSelection(form) {
   const cardSelected = form.querySelector('input[name="paymentMethod"]:checked')?.value === 'card';
+  const upiSelected = form.querySelector('input[name="paymentMethod"]:checked')?.value === 'upi';
   const cardDetails = form.querySelector('#card-details-form');
   const cardWrapper = form.querySelector('#card-option-wrapper');
+  form.querySelector('#upi-payment-details').hidden = !upiSelected;
   cardDetails.hidden = !cardSelected;
   cardWrapper.classList.toggle('is-selected', cardSelected);
   if (!cardSelected) {
@@ -1156,13 +1206,16 @@ function estimatedDeliveryDate(createdAt) {
 function renderConfirmation(order) {
   const items = Array.isArray(order.items) ? order.items : [];
   const address = [order.addressLine1, order.addressLine2, `${order.city}, ${order.state} ${order.postalCode}`].filter(Boolean);
+  const upiPaymentPending = order.paymentMethod === 'upi' && order.status === 'Processing';
   appRoot.innerHTML = `
     <div class="container page-content">
-      <section class="confirmation-success-card">
-        <div class="confirmation-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></div>
-        <p class="eyebrow">ORDER PLACED</p>
-        <h1>Thank you! Your order is confirmed.</h1>
-        <p>Your order details and delivery address are below.</p>
+      <section class="confirmation-success-card${upiPaymentPending ? ' confirmation-pending-card' : ''}">
+        <div class="confirmation-mark" aria-hidden="true">${upiPaymentPending
+    ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'
+    : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>'}</div>
+        <p class="eyebrow">${upiPaymentPending ? 'PAYMENT PENDING VERIFICATION' : 'ORDER PLACED'}</p>
+        <h1>${upiPaymentPending ? 'Order received; UPI payment is pending verification.' : 'Thank you! Your order is confirmed.'}</h1>
+        <p>${upiPaymentPending ? 'Your payment has not been verified. This order remains pending until payment is confirmed.' : 'Your order details and delivery address are below.'}</p>
         <div class="confirmation-meta">
           <div><span>Order Reference</span><strong>${escapeHtml(order.orderNumber || order.reference || '')}</strong></div>
           <div><span>Order Date</span><strong>${formatDate(order.createdAt)}</strong></div>
@@ -1620,7 +1673,7 @@ async function renderPage() {
     else renderCustomerAuth(pageName);
     return;
   }
-  if (['cart', 'checkout', 'orders', 'confirmation'].includes(pageName) && !isCustomerLoggedIn()) {
+  if (['checkout', 'orders', 'confirmation'].includes(pageName) && !isCustomerLoggedIn()) {
     const returnTo = `${window.location.pathname}${window.location.search}`;
     window.location.replace(`/login.html?returnTo=${encodeURIComponent(returnTo)}`);
     return;
@@ -1675,16 +1728,22 @@ appRoot.addEventListener('click', async (event) => {
     const stock = Number(addButton.dataset.productStock);
     const maxQuantity = Number.isSafeInteger(stock) ? Math.min(stock, 10) : 10;
     if (maxQuantity < 1) return;
-    const nextQuantity = Math.min(maxQuantity, Math.max(1, Number(quantity.textContent) + Number(catalogueQuantityButton.dataset.catalogQuantityStep)));
-    quantity.textContent = String(nextQuantity);
-    controls.querySelector('[data-catalog-quantity-step="-1"]').disabled = nextQuantity <= 1;
-    controls.querySelector('[data-catalog-quantity-step="1"]').disabled = nextQuantity >= maxQuantity;
+    const updatedQuantity = Math.min(maxQuantity, Math.max(0, Number(quantity.textContent) + Number(catalogueQuantityButton.dataset.catalogQuantityStep)));
+    quantity.textContent = String(updatedQuantity);
+    controls.querySelector('[data-catalog-quantity-step="-1"]').disabled = updatedQuantity <= 0;
+    controls.querySelector('[data-catalog-quantity-step="1"]').disabled = updatedQuantity >= maxQuantity;
+    const inCart = cartState.items.some((item) => item.productId === Number(addButton.dataset.addProduct));
+    addButton.disabled = maxQuantity < 1 || (updatedQuantity === 0 && !inCart);
     return;
   }
   const addButton = event.target.closest('[data-add-product]');
   if (addButton) {
     const quantity = Number(addButton.closest('.stitch-product-card')?.querySelector('[data-quantity-value]')?.textContent || 1);
-    await addToCart(productFromButton(addButton), quantity, addButton);
+    if (addButton.classList.contains('stitch-add-to-cart')) {
+      await updateProductCart(productFromButton(addButton), quantity, addButton);
+    } else {
+      await addToCart(productFromButton(addButton), quantity, addButton);
+    }
     return;
   }
   const removeButton = event.target.closest('[data-remove-item]');

@@ -382,6 +382,14 @@ body[data-page="home"] .product-grid { grid-template-columns: repeat(4, minmax(0
 .payment-option-main input { width: 16px; height: 16px; margin: 0; accent-color: var(--primary); }
 .payment-option-title { color: var(--on-surface); font-size: 16px; font-weight: 600; }
 .payment-option-description { color: var(--on-surface-variant); font-size: 12px; }
+.upi-payment-details { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); align-items: center; gap: var(--space-lg); padding: var(--space-md); border: 1px solid var(--outline-variant); border-radius: var(--radius-md); background: var(--surface-elevated); }
+.upi-payment-details[hidden] { display: none; }
+.upi-payment-qr { display: block; width: min(100%, 220px); aspect-ratio: 1; justify-self: center; border: 1px solid var(--outline-variant); border-radius: var(--radius); object-fit: contain; }
+.upi-payment-copy { display: flex; flex-direction: column; gap: var(--space-sm); }
+.upi-payment-copy p { margin: 0; color: var(--on-surface-variant); font-size: 13px; line-height: 1.5; }
+.upi-payment-copy .upi-payment-amount { color: var(--on-surface); font-size: 16px; font-weight: 600; }
+.upi-payment-amount strong { color: var(--primary); font-size: 20px; font-variant-numeric: tabular-nums; }
+.upi-payment-copy .upi-payment-pending { font-size: 12px; }
 .checkout-card-option { display: flex; flex-direction: column; gap: var(--space-md); padding: var(--space-md); border: 1px solid var(--outline-variant); border-radius: var(--radius-md); background: var(--surface-elevated); }
 .checkout-card-option.is-selected { border-color: var(--primary); }
 .checkout-card-label { flex-wrap: wrap; cursor: pointer; }
@@ -443,6 +451,7 @@ body[data-page="home"] .product-grid { grid-template-columns: repeat(4, minmax(0
 .status-pill { display: inline-flex; padding: 5px 10px; border-radius: var(--radius-full); background: var(--accent-tint); color: var(--secondary); font-size: 12px; font-weight: 500; }
 .confirmation-mark { width: 64px; height: 64px; display: grid; place-items: center; margin: 0 auto var(--space-lg); border-radius: 50%; background: var(--accent-tint); color: var(--secondary); }
 .confirmation-mark svg { width: 30px; height: 30px; }
+.confirmation-pending-card .confirmation-mark { background: var(--surface-container); color: var(--primary); }
 .confirmation-success-card { margin-bottom: var(--space-xl); padding: var(--space-xl); border: 1px solid var(--outline-variant); border-radius: var(--radius-md); background: var(--surface-elevated); box-shadow: var(--shadow-soft); text-align: center; }
 .confirmation-success-card h1 { margin-bottom: var(--space-xs); font-size: 32px; }
 .confirmation-success-card > p:not(.eyebrow) { margin-bottom: 0; }
@@ -721,6 +730,8 @@ body[data-page="admin"] #app { display: flex; width: 100%; min-width: 0; flex: 1
   .checkout-step { gap: var(--space-xs); font-size: 12px; }
   .checkout-step-connector { font-size: 12px; }
   .checkout-payment-option { align-items: flex-start; flex-direction: column; }
+  .upi-payment-details { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); }
+  .upi-payment-qr { width: min(100%, 240px); }
   .form-grid { grid-template-columns: 1fr; }
   .field-wide { grid-column: auto; }
   .admin-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
